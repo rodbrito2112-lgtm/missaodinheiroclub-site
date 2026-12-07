@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Missões de Natal e férias | Missão Dinheiro Club</title>
+<title>Missão Natal Inteligente · Missão Dinheiro Club</title>
 <link rel="canonical" href="https://missaodinheiroclub.com.br/bonus-natal/">
+<meta property="og:title" content="Missão Natal Inteligente · Missão Dinheiro Club">
 <meta name="theme-color" content="#09274D">
 <link rel="icon" type="image/png" sizes="32x32" href="../livro/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../livro/assets/apple-touch-icon.png">
@@ -14,6 +15,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Nunito:wght@700;800;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../livro/styles.css">
 <link rel="stylesheet" href="../ferramentas.css">
+<script src="../medicao.js"></script>
+<style>
+.email{background:#FFFFFF;border:1px solid #EADFC9;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.email p{margin:0;font-size:16px;line-height:1.6;color:#24384F}
+.email .q{font-weight:600;color:#09274D}
+.email label.ck{display:flex;gap:12px;align-items:flex-start;font-size:16px;font-weight:600;cursor:pointer;min-height:44px}
+.email label.ck input{width:22px;height:22px;flex:none;accent-color:#09274D;margin-top:2px}
+.email .campo-texto{max-width:420px}
+.email .peq{font-size:14px;color:#3D4F66}
+.erro{color:#B4232F;font-weight:600}
+.bn-txt{display:flex;flex-direction:column;gap:18px;max-width:720px}
+.bn-txt h2{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:24px;line-height:1.2;color:#09274D}
+.bn-txt p{margin:0;font-size:17px;line-height:1.6;color:#24384F}
+</style>
 </head>
 <body>
 <div class="pagina">
@@ -27,15 +42,41 @@
 
 <main id="conteudo">
 <section class="sec">
-<div class="larg">
+<div class="larg bn-txt">
 <div class="intro esq">
-<h1>Seu bônus de Natal: Missões de Natal e férias</h1>
-<p>Obrigado por comprar o kit. Este é o bônus para usar o dinheiro que seu filho ganhar de presente e as férias de janeiro: são 9 páginas para imprimir: uma missão para o dinheiro de Natal, 4 missões de janeiro (uma por semana), um quadro para a geladeira e um guia para usar o kit inteiro.</p>
-<p>Salve o arquivo no seu computador ou celular. Este link fica no ar para você baixar de novo quando quiser.</p>
+<h1>Missão Natal Inteligente: um presente para a sua família</h1>
+<p>7 missões para transformar o Natal e as férias em aprendizado: montar a lista de presentes, fazer compras dentro de um orçamento, descobrir presentes sem preço, dividir o dinheiro de Natal nos 4 potes, planejar um sonho, comparar preços e um bingo de férias sem gastar. Também vêm etiquetas para os potes, um passaporte de missões e um certificado de Agente do Dinheiro.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px">
-<a href="missoes-de-natal-e-ferias.pdf" download class="btn-amarelo grande">Baixar as Missões de Natal e férias (PDF)</a>
-<span style="font-size: 14px; color: #3D4F66">9 páginas, para imprimir</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<a href="missao-natal-inteligente.pdf" download id="baixar" class="btn-amarelo grande">Baixar a Missão Natal Inteligente (PDF)</a>
+<span style="font-size: 14px; color: #3D4F66">13 páginas para imprimir em casa, para fazer em família</span>
+</div>
+
+
+<div class="email" id="email-box">
+<form id="n-form" novalidate style="display: flex; flex-direction: column; gap: 12px">
+<p class="q">Quer receber também, por e-mail, ideias para usar isso com seu filho? São alguns e-mails curtos do Missão Dinheiro Club, que também apresentam os nossos materiais. Você sai quando quiser.</p>
+<label class="sim-lbl" for="n-email">Seu e-mail</label>
+<input type="email" id="n-email" class="campo-texto" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+<label class="ck"><input type="checkbox" id="n-ok">Quero, tenho 18 anos ou mais</label>
+<p class="erro" id="n-erro" hidden></p>
+<div><button type="submit" class="btn-contorno" id="n-btn">Receber por e-mail</button></div>
+<p class="peq">Ele entra só na lista do Missão Dinheiro Club, e todo e-mail tem um link para sair. <a href="../privacidade/">Como cuidamos dos dados</a>.</p>
+</form>
+<p id="n-ok-msg" hidden style="font-weight: 600; color: #09274D">Pronto! O primeiro e-mail chega em alguns minutos. Se não aparecer, olhe a caixa de spam ou promoções.</p>
+</div>
+</div>
+</section>
+
+<section id="oferta" class="oferta">
+<div class="oferta-in">
+<img loading="lazy" decoding="async" src="../livro/assets/capa-ebook.webp" width="600" height="900" alt="Capa do livro O futuro financeiro do seu filho começa com você">
+<div class="oferta-txt">
+<h2>Quer continuar depois do Natal?</h2>
+<p>O livro "O futuro financeiro do seu filho começa com você" traz 16 capítulos com atividades práticas para fazer em casa. O livro digital vem com o jogo Pistas, os cartões de missões, o mapa do que ensinar em cada idade e a planilha, por R$ 27,97, pagamento único.</p>
+<div class="botoes">
+<a href="../livro/" class="btn-amarelo grande">Conhecer o livro</a>
+</div>
 </div>
 </div>
 </section>
@@ -49,10 +90,14 @@
 </div>
 <nav aria-label="Rodapé">
 <a href="../privacidade/">Política de privacidade</a>
+<a href="#cookies" data-cookies>Preferências de cookies</a>
 <a href="https://wa.me/5521981133669" target="_blank" rel="noopener">Contato: WhatsApp (21) 98113-3669</a>
 </nav>
 </div>
 </footer>
 </div>
+<script src="../livro/config.js"></script>
+<script src="../ferramentas.js"></script>
+<script src="bonus-natal.js"></script>
 </body>
 </html>
