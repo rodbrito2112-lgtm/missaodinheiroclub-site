@@ -26,6 +26,7 @@
       : fonte === 'meta' ? (conteudo === 'livro' ? 'meta_livro' : conteudo === 'vsl' ? 'meta_vsl' : conteudo === 'tempo' ? 'meta_tempo' : 'meta_casa')
       : fonte === 'email' ? 'email'
       : fonte === 'instagram' && meio === 'dm' ? 'ig-dm-' + (conteudo.replace(/[^a-z0-9]/g, '') || 'geral')
+      : fonte === 'bio' ? 'bio-' + (meio.replace(/[^a-z0-9]/g, '') || 'geral')
       : fonte === 'video_organico' && campanha ? 'video-' + campanha
       : 'organico';
     sessionStorage.setItem('mdc_origem', origem);

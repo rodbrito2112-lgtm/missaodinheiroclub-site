@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Links | Missão Dinheiro Club</title>
+<link rel="canonical" href="https://missaodinheiroclub.com.br/links/">
+<meta name="theme-color" content="#FFF8EC">
+<link rel="icon" type="image/png" sizes="32x32" href="../livro/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../livro/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Nunito:wght@800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF8EC;color:#09274D;font-family:Inter,system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:520px;padding:32px 20px 40px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.logo{display:block;width:150px;height:auto}
+h1{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:1.5rem;line-height:1.25}
+.botoes{width:100%;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.botao{display:flex;align-items:center;justify-content:center;min-height:60px;padding:16px 22px;border-radius:999px;border:2px solid #09274D;background:#FFFFFF;color:#09274D;font-family:Nunito,sans-serif;font-weight:800;font-size:1.125rem;line-height:1.25;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.botao:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(9,39,77,.16)}
+.botao:active{transform:translateY(0);box-shadow:none}
+.botao:focus-visible{outline:3px solid #12B8BB;outline-offset:3px}
+.botao.destaque{background:#FFC12E;border-color:#FFC12E}
+.rodape{font-size:.875rem;color:#3D4F66}
+.rodape a{color:#09274D}
+@media (prefers-reduced-motion:reduce){.botao{transition:none}.botao:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="../livro/assets/logo-missao-dinheiro-club.webp" width="150" height="102" alt="Missão Dinheiro Club">
+<h1>Educação financeira para a família inteira</h1>
+<ul class="botoes">
+<!-- DESTAQUE DA ÉPOCA: para trocar (Natal, volta às aulas...), edite só este item: href, data-slot e o texto. -->
+<li><a class="botao destaque" data-slot="natal" href="../bonus-natal/">🎄 Missão Natal Inteligente (grátis)</a></li>
+<li><a class="botao" data-slot="livro" href="../livro/">📘 O livro para os pais</a></li>
+<li><a class="botao" data-slot="jogo" href="../jogo/">🎮 Trilha Dinheiro: o jogo para as crianças</a></li>
+<li><a class="botao" data-slot="site" href="../">Conheça o Missão Dinheiro Club</a></li>
+</ul>
+<p class="rodape"><a href="../privacidade/">Política de privacidade</a></p>
+</main>
+<script>
+/* Marca os links com a origem da bio. Use ?r=tiktok, ?r=youtube ou ?r=instagram na URL da bio.
+   Só lê o endereço desta página e escreve nos links: não guarda nada, não usa cookie, não envia dado. */
+(function () {
+  try {
+    var redes = ['tiktok', 'youtube', 'instagram'];
+    var r = (new URLSearchParams(location.search).get('r') || '').toLowerCase();
+    var meio = redes.indexOf(r) > -1 ? r : 'bio';
+    document.querySelectorAll('a[data-slot]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      u.searchParams.set('utm_source', 'bio');
+      u.searchParams.set('utm_medium', meio);
+      u.searchParams.set('utm_content', a.getAttribute('data-slot'));
+      a.href = u.href;
+    });
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
