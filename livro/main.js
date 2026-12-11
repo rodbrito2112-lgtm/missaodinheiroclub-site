@@ -179,7 +179,7 @@
       var email = (form.elements.email.value || '').trim();
       var consent = form.elements.consentimento.checked;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('Digite um e-mail válido, como nome@exemplo.com.', 'email'); return; }
-      if (!consent) { showError('Marque a caixa para receber o guia por e-mail, ou baixe o PDF sem cadastro logo abaixo.', 'consentimento'); return; }
+      if (!consent) { showError('Marque a caixa para receber o guia por e-mail.', 'consentimento'); return; }
       var btn = form.querySelector('button[type="submit"], button:not([type])');
       if (btn) btn.disabled = true;
       var done = function () {
