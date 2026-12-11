@@ -34,6 +34,7 @@
     }).then(function (j) {
       if (j && j.success === false) throw new Error('recusado');
       if (window.gtag) window.gtag('event', 'generate_lead', { local: 'isca_mercado' });
+      if (window.mdcPixel) window.mdcPixel('Lead', { content_name: 'guia gratis' });
       el('n-form').hidden = true;
       el('n-ok-msg').hidden = false;
     }).catch(function () {

@@ -39,6 +39,14 @@
   // ID de medição do GA4 (formato G-XXXXXXXXXX). Vem da propriedade "Missão Dinheiro Club".
   var GA_ID = 'G-RQFP60SYDZ';
 
+  // ID do Meta Pixel (só números, lido no Gerenciador de Eventos). Enquanto for 'PIXEL_ID' o pixel não existe:
+  // nada é carregado e o aviso de cookies continua falando só do Google Analytics.
+  var PIXEL_ID = '1507641938097273';
+  // O pixel só roda nestas páginas, todas para adultos. Nunca em /jogo/ nem em qualquer página ou tela para criança.
+  var PAGINAS_PIXEL = ['/', '/livro/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/'];
+  var caminho = location.pathname.replace(/index\.html$/, '');
+  var PIXEL_NA_PAGINA = /^[0-9]{8,20}$/.test(PIXEL_ID) && PAGINAS_PIXEL.indexOf(caminho) > -1;
+
   var CHAVE = 'mdc_consentimento';
   var VALIDADE_DIAS = 365;
 
@@ -54,6 +62,18 @@
   }
   function salvarEscolha(v) {
     try { localStorage.setItem(CHAVE, JSON.stringify({ v: v, d: Date.now() })); } catch (e) {}
+  }
+  // Anúncios (Meta) são uma finalidade separada: têm escolha própria e nunca ficam marcados por padrão.
+  var CHAVE_META = 'mdc_consentimento_meta';
+  function lerEscolhaMeta() {
+    try {
+      var r = JSON.parse(localStorage.getItem(CHAVE_META) || 'null');
+      if (!r || (Date.now() - r.d) > VALIDADE_DIAS * 864e5) return null;
+      return r.v;
+    } catch (e) { return null; }
+  }
+  function salvarEscolhaMeta(v) {
+    try { localStorage.setItem(CHAVE_META, JSON.stringify({ v: v, d: Date.now() })); } catch (e) {}
   }
 
   // Sem ID: esconde o link de preferências e não faz mais nada.
@@ -73,6 +93,43 @@
     ad_user_data: 'denied',
     ad_personalization: 'denied'
   });
+
+  // ---------- Meta Pixel (só com aceite, só nas páginas da lista) ----------
+  // Eventos: PageView (toda página da lista), ViewContent (/livro/) e Lead (cadastro no MailerLite concluído, via window.mdcPixel).
+  // Nenhum evento leva e-mail, nome ou dado digitado: a configuração automática e a correspondência avançada ficam desligadas.
+  var pixelCarregado = false;
+  function ligarPixel() {
+    if (!PIXEL_NA_PAGINA) return;
+    if (pixelCarregado) { if (window.fbq) window.fbq('consent', 'grant'); return; }
+    pixelCarregado = true;
+    /* eslint-disable */
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    /* eslint-enable */
+    window.fbq('set', 'autoConfig', false, PIXEL_ID);
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+    if (caminho === '/livro/') window.fbq('track', 'ViewContent', { content_name: 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
+  }
+  function desligarPixel() {
+    if (window.fbq) window.fbq('consent', 'revoke');
+    var dominios = ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')];
+    document.cookie.split(';').forEach(function (c) {
+      var nome = c.split('=')[0].trim();
+      if (nome !== '_fbp' && nome !== '_fbc') return;
+      dominios.forEach(function (d) {
+        document.cookie = nome + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+      });
+    });
+  }
+  // Para as outras páginas chamarem (ex.: Lead depois do cadastro). Só envia com aceite e com o pixel ligado.
+  window.mdcPixel = function (nome, dados) {
+    if (!PIXEL_NA_PAGINA || !pixelCarregado || lerEscolhaMeta() !== 'aceito' || !window.fbq) return;
+    if (dados) window.fbq('track', nome, dados); else window.fbq('track', nome);
+  };
 
   var carregado = false;
   function ligar() {
@@ -125,6 +182,7 @@
     if (a) {
       var nome = classificar(a.href);
       if (nome) evento(nome, a);
+      if (nome === 'ir_hotmart' && window.mdcPixel) window.mdcPixel('InitiateCheckout', { content_name: 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
       return;
     }
     var play = e.target.closest('#video-play');
@@ -140,6 +198,8 @@
     '.mdc-cookies h2{margin:0 0 4px;font:800 16px/1.3 Nunito,system-ui,sans-serif;color:#FFFFFF}' +
     '.mdc-cookies p{margin:0}' +
     '.mdc-cookies a{color:#FFC12E}' +
+    '.mdc-cookies-op{display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer}' +
+    '.mdc-cookies-op input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#FFC12E}' +
     '.mdc-cookies-botoes{display:flex;gap:10px;margin-top:12px}' +
     '.mdc-cookies button{flex:1;min-height:44px;border-radius:10px;border:2px solid #FFFFFF;background:transparent;' +
     'color:#FFFFFF;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}' +
@@ -156,20 +216,41 @@
     aviso.setAttribute('role', 'region');
     aviso.setAttribute('aria-labelledby', 'mdc-cookies-titulo');
     aviso.hidden = true;
-    aviso.innerHTML =
-      '<h2 id="mdc-cookies-titulo">Podemos medir as visitas?</h2>' +
-      '<p>Com a sua permissão, o Google Analytics conta as visitas e de onde elas vêm. Sem anúncios e sem dados de crianças. ' +
-      '<a href="' + raiz + 'privacidade/">Saiba mais</a>.</p>' +
-      '<div class="mdc-cookies-botoes">' +
-      '<button type="button" data-escolha="recusado">Recusar</button>' +
-      '<button type="button" data-escolha="aceito">Aceitar</button>' +
-      '</div>';
+    // TEXTO_PIXEL: rascunho, aguardando revisão da Copy. Sem pixel na página, vale o texto antigo (só Google Analytics).
+    if (PIXEL_NA_PAGINA) {
+      aviso.innerHTML =
+        '<h2 id="mdc-cookies-titulo">Você escolhe o que fica ligado</h2>' +
+        '<p>Nada vem marcado. Medição e anúncios só rodam nas páginas para adultos, nunca no jogo nem em páginas para crianças. <a href="' + raiz + 'privacidade/">Saiba mais</a>.</p>' +
+        '<label class="mdc-cookies-op"><input type="checkbox" id="mdc-op-ga"> <span>Contar as visitas e de onde elas vêm (Google Analytics)</span></label>' +
+        '<label class="mdc-cookies-op"><input type="checkbox" id="mdc-op-meta"> <span>Medir nossos anúncios e mostrá-los a quem já visitou o site (Meta: Facebook e Instagram)</span></label>' +
+        '<div class="mdc-cookies-botoes">' +
+        '<button type="button" data-escolha="nada">Recusar tudo</button>' +
+        '<button type="button" data-escolha="salvar">Salvar minha escolha</button>' +
+        '</div>';
+    } else {
+      aviso.innerHTML =
+        '<h2 id="mdc-cookies-titulo">Podemos medir as visitas?</h2>' +
+        '<p>Com a sua permissão, o Google Analytics conta as visitas e de onde elas vêm. Sem anúncios e sem dados de crianças. ' +
+        '<a href="' + raiz + 'privacidade/">Saiba mais</a>.</p>' +
+        '<div class="mdc-cookies-botoes">' +
+        '<button type="button" data-escolha="recusado">Recusar</button>' +
+        '<button type="button" data-escolha="aceito">Aceitar</button>' +
+        '</div>';
+    }
     aviso.addEventListener('click', function (e) {
       var b = e.target.closest('[data-escolha]');
       if (!b) return;
       var v = b.getAttribute('data-escolha');
-      salvarEscolha(v);
-      if (v === 'aceito') ligar(); else desligar();
+      var ga, meta;
+      if (v === 'salvar') { ga = aviso.querySelector('#mdc-op-ga').checked; meta = aviso.querySelector('#mdc-op-meta').checked; }
+      else if (v === 'nada' || v === 'recusado') { ga = false; meta = false; }
+      else { ga = true; meta = false; }
+      salvarEscolha(ga ? 'aceito' : 'recusado');
+      if (ga) ligar(); else desligar();
+      if (PIXEL_NA_PAGINA) {
+        salvarEscolhaMeta(meta ? 'aceito' : 'recusado');
+        if (meta) ligarPixel(); else desligarPixel();
+      }
       aviso.hidden = true;
     });
     document.body.appendChild(aviso);
@@ -177,11 +258,16 @@
 
   function abrirAviso() {
     if (!aviso) montarAviso();
+    var g = aviso.querySelector('#mdc-op-ga'), m = aviso.querySelector('#mdc-op-meta');
+    if (g) g.checked = lerEscolha() === 'aceito';
+    if (m) m.checked = lerEscolhaMeta() === 'aceito';
     aviso.hidden = false;
   }
 
   var escolha = lerEscolha();
+  var escolhaMeta = lerEscolhaMeta();
   if (escolha === 'aceito') ligar();
+  if (PIXEL_NA_PAGINA && escolhaMeta === 'aceito') ligarPixel();
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-cookies]').forEach(function (el) {
@@ -192,6 +278,7 @@
         if (b) b.focus();
       });
     });
-    if (!escolha) abrirAviso();
+    // Pede de novo uma vez só a quem já escolheu antes de existir o pixel: anúncios são uma finalidade nova.
+    if (!escolha || (PIXEL_NA_PAGINA && !escolhaMeta)) abrirAviso();
   });
 })();

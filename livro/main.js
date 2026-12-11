@@ -208,6 +208,7 @@
       var concluir = function () {
         // Medição: só chega ao Google se a pessoa aceitou os cookies (o medicao.js segura o resto). Sem dado pessoal.
         if (window.gtag) window.gtag('event', 'generate_lead', { local: 'guia_gratis' });
+        if (window.mdcPixel) window.mdcPixel('Lead', { content_name: 'guia gratis' });
         done();
       };
       fetch(cfg.leadEndpoint, { method: 'POST', body: dados }).then(function (r) {
