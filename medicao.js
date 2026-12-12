@@ -43,7 +43,7 @@
   // nada é carregado e o aviso de cookies continua falando só do Google Analytics.
   var PIXEL_ID = '1507641938097273';
   // O pixel só roda nestas páginas, todas para adultos. Nunca em /jogo/ nem em qualquer página ou tela para criança.
-  var PAGINAS_PIXEL = ['/', '/livro/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/'];
+  var PAGINAS_PIXEL = ['/', '/livro/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/'];
   var caminho = location.pathname.replace(/index\.html$/, '');
   var PIXEL_NA_PAGINA = /^[0-9]{8,20}$/.test(PIXEL_ID) && PAGINAS_PIXEL.indexOf(caminho) > -1;
 
