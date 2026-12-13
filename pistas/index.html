@@ -34,6 +34,14 @@
 .pi-kit{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
 .pi-kit>ul{flex:1 1 380px;min-width:0;margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.55;color:#24384F}
 .pi-kit>.pi-foto2{flex:1 1 300px;min-width:0;max-width:400px}
+.pi-extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin:24px 0 0;padding:0;list-style:none}
+.pi-extras li{background:#FFFFFF;border:1px solid #EADFC9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;transition:transform .2s}
+.pi-extras li:hover{transform:translateY(-2px)}
+.pi-extras img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #EADFC9}
+.pi-extras strong{font-family:Nunito,sans-serif;font-size:20px;color:#09274D}
+.pi-extras span{font-size:16px;line-height:1.55;color:#24384F}
+.pi-extras-nota{margin:20px 0 0;font-size:16px;line-height:1.6;color:#24384F}
+@media (prefers-reduced-motion:reduce){.pi-extras li{transition:none}}
 .pi-faq{display:flex;flex-direction:column;gap:10px;max-width:760px}
 .pi-faq details{background:#FFFFFF;border:1px solid #EADFC9;border-radius:14px;padding:14px 18px}
 .pi-faq summary{font-weight:700;font-size:17px;color:#09274D;cursor:pointer;min-height:28px}
@@ -110,6 +118,17 @@ figcaption{margin-top:8px;font-size:14px;line-height:1.5;color:#3D4F66}
 <a href="#comprar" data-comprar class="btn-amarelo grande">Quero o Pistas por R$ 27,97</a>
 <p style="margin:0;font-size:15px;color:#3D4F66">Pagamento único · 7 dias de garantia · acesso imediato pela Hotmart</p>
 </div>
+</div>
+</section>
+
+<section class="sec">
+<div class="larg">
+<h2 class="pi-h2">Além das cartas, dois extras no kit</h2>
+<ul class="pi-extras">
+<li><img loading="lazy" decoding="async" src="extra-caderninho.webp" width="700" height="990" alt="Capa do Caderninho de Mesada, do kit do Pistas"><strong>Caderninho de Mesada</strong><span>A criança anota o dinheiro que entra, o que sai e o que sobra, e decide melhor.</span></li>
+<li><img loading="lazy" decoding="async" src="extra-cofrinho.webp" width="700" height="990" alt="Etiquetas do Cofrinho de Quatro Potes: Agora, Reserva, Sonho e Compartilhar"><strong>Cofrinho de Quatro Potes</strong><span>Etiquetas para recortar e colar em quatro potes: Agora, Reserva, Sonho e Compartilhar.</span></li>
+</ul>
+<p class="pi-extras-nota">E ainda tem o Certificado de Detetive do Dinheiro, para entregar quando a criança cumprir as missões que vocês combinarem.</p>
 </div>
 </section>
 
