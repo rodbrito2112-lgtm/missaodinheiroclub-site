@@ -5,7 +5,7 @@
 window.MDC_CONFIG = {
   // Link do checkout da Hotmart (R$ 27,97 com os 4 bônus).
   // Enquanto estiver vazio, o botão da oferta só rola até a própria oferta.
-  checkoutUrl: 'https://pay.hotmart.com/F108547611O',
+  checkoutUrl: 'https://pay.hotmart.com/F108547611O?checkoutMode=10',
 
   // Para onde vão os cadastros do guia grátis.
   // Endereço do formulário do MailerLite (termina em /subscribe). Não é segredo: nenhuma chave fica no site.
