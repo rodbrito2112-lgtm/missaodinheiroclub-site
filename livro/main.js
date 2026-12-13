@@ -300,3 +300,23 @@
   new IntersectionObserver(function (e) { passou = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; atualiza(); }).observe(topo);
   new IntersectionObserver(function (e) { naOferta = e[0].isIntersecting; atualiza(); }).observe(oferta);
 })();
+
+/* Bônus lado a lado: setas movem um cartão por vez */
+(function () {
+  var raiz = document.querySelector('[data-bn]'); if (!raiz) return;
+  var faixa = raiz.querySelector('[data-bn-faixa]'), ant = raiz.querySelector('.bn-ant'), prox = raiz.querySelector('.bn-prox');
+  function passo() { var f = faixa.children[0]; return f ? f.getBoundingClientRect().width + 24 : 300; }
+  function estado() {
+    ant.disabled = faixa.scrollLeft < 8;
+    prox.disabled = faixa.scrollLeft + faixa.clientWidth >= faixa.scrollWidth - 8;
+  }
+  [ant, prox].forEach(function (b) {
+    b.addEventListener('click', function () { faixa.scrollBy({ left: passo() * Number(b.getAttribute('data-bn-dir')), behavior: 'smooth' }); });
+  });
+  faixa.addEventListener('scroll', function () { window.requestAnimationFrame(estado); }, { passive: true });
+  faixa.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { prox.click(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { ant.click(); e.preventDefault(); }
+  });
+  window.addEventListener('resize', estado); estado();
+})();

@@ -53,7 +53,7 @@ h1{text-wrap:balance}
 
 /* Topo no computador: texto, barras e botão à esquerda; o livro à direita.
    No celular continua em uma coluna, na mesma ordem. */
-@media (min-width: 980px){
+@media (min-width: 99999px){
   .hero-grid{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"t v" "s v" "b v" "c v";column-gap:64px;row-gap:24px;max-width:1120px!important;text-align:left!important;align-items:start!important;align-content:center}
   .h-titulo{grid-area:t}
   .h-sub{grid-area:s}
@@ -126,3 +126,23 @@ to{opacity:1;transform:none}
 #capitulos,#simulador{padding-top:56px!important;padding-bottom:56px!important}
 .barra-preco{font-size:18px;line-height:1.25}.b-curto{display:none}
 @media (max-width:480px){.b-longo{display:none}.b-curto{display:inline}.barra-btn{padding:12px 20px;font-size:16px}}
+
+/* Bônus lado a lado: passa com o dedo ou com as setas */
+.bn{position:relative}
+.bn-faixa{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;align-items:flex-start;padding:4px 2px 16px;scrollbar-width:thin}
+.bn-faixa>*{flex:0 0 min(88%,500px)!important;min-width:0;scroll-snap-align:start}
+.bn-faixa:focus-visible{outline:3px solid #12B8BB;outline-offset:4px;border-radius:12px}
+.bn-seta{position:absolute;top:140px;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid #EADFC9;background:#FFC12E;color:#09274D;font:800 28px/1 Nunito,sans-serif;display:flex;align-items:center;justify-content:center;padding:0 0 4px;cursor:pointer;box-shadow:0 6px 16px rgba(9,39,77,.25);transition:transform .15s}
+.bn-seta:hover{transform:scale(1.06)}.bn-seta:active{transform:scale(.95)}
+.bn-seta[disabled]{opacity:.0;pointer-events:none}
+.bn-ant{left:-8px}.bn-prox{right:-8px}
+@media (prefers-reduced-motion:reduce){.bn-faixa{scroll-behavior:auto}.bn-seta{transition:none}}
+.bn-faixa figure{display:none!important}
+.bn-faixa>div:last-child>div:nth-child(2){flex-direction:column!important}
+
+/* Azul "com quem": texto e vídeo lado a lado no computador; vídeo vertical e centralizado no celular */
+.inc-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+.inc-txt{display:flex;flex-direction:column;gap:28px;min-width:0}
+.inc-vid{display:flex;justify-content:center}
+.inc-video{width:min(86%,340px);height:auto;aspect-ratio:4/5;display:block;border-radius:18px;background:#09274D;box-shadow:0 20px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+@media (min-width:900px){.inc-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px}.inc-video{width:min(100%,360px)}}
