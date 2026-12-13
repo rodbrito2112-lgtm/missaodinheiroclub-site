@@ -43,7 +43,7 @@
   // nada é carregado e o aviso de cookies continua falando só do Google Analytics.
   var PIXEL_ID = '1507641938097273';
   // O pixel só roda nestas páginas, todas para adultos. Nunca em /jogo/ nem em qualquer página ou tela para criança.
-  var PAGINAS_PIXEL = ['/', '/livro/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/'];
+  var PAGINAS_PIXEL = ['/', '/livro/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
   var caminho = location.pathname.replace(/index\.html$/, '');
   var PIXEL_NA_PAGINA = /^[0-9]{8,20}$/.test(PIXEL_ID) && PAGINAS_PIXEL.indexOf(caminho) > -1;
 
@@ -95,7 +95,7 @@
   });
 
   // ---------- Meta Pixel (só com aceite, só nas páginas da lista) ----------
-  // Eventos: PageView (toda página da lista), ViewContent (/livro/) e Lead (cadastro no MailerLite concluído, via window.mdcPixel).
+  // Eventos: PageView (toda página da lista), ViewContent (/livro/ e /pistas/) e Lead (cadastro no MailerLite concluído, via window.mdcPixel).
   // Nenhum evento leva e-mail, nome ou dado digitado: a configuração automática e a correspondência avançada ficam desligadas.
   var pixelCarregado = false;
   function ligarPixel() {
@@ -113,6 +113,7 @@
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
     if (caminho === '/livro/') window.fbq('track', 'ViewContent', { content_name: 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
+    if (caminho === '/pistas/') window.fbq('track', 'ViewContent', { content_name: 'pistas', content_type: 'product', value: 27.97, currency: 'BRL' });
   }
   function desligarPixel() {
     if (window.fbq) window.fbq('consent', 'revoke');
@@ -182,7 +183,7 @@
     if (a) {
       var nome = classificar(a.href);
       if (nome) evento(nome, a);
-      if (nome === 'ir_hotmart' && window.mdcPixel) window.mdcPixel('InitiateCheckout', { content_name: 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
+      if (nome === 'ir_hotmart' && window.mdcPixel) window.mdcPixel('InitiateCheckout', { content_name: caminho === '/pistas/' ? 'pistas' : 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
       return;
     }
     var play = e.target.closest('#video-play');

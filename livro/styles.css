@@ -88,3 +88,25 @@ to{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}
 }
 
+
+/* Livro que vira página (#por-dentro) */
+.lf{width:100%;display:flex;flex-direction:column;align-items:center;gap:20px}
+.lf-livro{position:relative;width:min(880px,100%);aspect-ratio:1800/1275;perspective:2600px;transition:transform .8s cubic-bezier(.4,.1,.2,1);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:6px}
+.lf-livro:active{cursor:grabbing}
+.lf-folha{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.lf-folha.virada{transform:rotateY(-180deg)}
+.lf-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#FFFFFF;overflow:hidden}
+.lf-face img{width:100%;height:100%;display:block;object-fit:cover;pointer-events:none}
+.lf-frente{border-radius:0 8px 8px 0;box-shadow:0 14px 30px rgba(9,39,77,.22)}
+.lf-verso{transform:rotateY(180deg);border-radius:8px 0 0 8px;box-shadow:0 14px 30px rgba(9,39,77,.22)}
+.lf-frente::before,.lf-verso::before{content:"";position:absolute;top:0;bottom:0;width:9%;z-index:1;pointer-events:none}
+.lf-frente::before{left:0;background:linear-gradient(90deg,rgba(9,39,77,.2),rgba(9,39,77,0))}
+.lf-verso::before{right:0;background:linear-gradient(270deg,rgba(9,39,77,.2),rgba(9,39,77,0))}
+.lf-controles{display:flex;align-items:center;justify-content:center;gap:16px;width:min(880px,100%)}
+.lf-legenda{margin:0;flex:1;max-width:560px;min-height:3.2em;font-size:15px;line-height:1.5;color:#24384F;text-align:center}
+.lf-legenda p{margin:0 0 8px}.lf-legenda strong{display:block;color:#09274D}
+.lf-seta{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #EADFC9;background:#FFC12E;color:#09274D;font:800 28px/1 Nunito,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:0 0 4px;cursor:pointer}
+.lf-seta[disabled]{opacity:.35;cursor:default;transform:none;box-shadow:none}
+.lf-textos{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){.lf-controles{gap:8px}.lf-legenda{font-size:14px}}
+@media (prefers-reduced-motion: reduce){.lf-livro,.lf-folha{transition:none!important}}

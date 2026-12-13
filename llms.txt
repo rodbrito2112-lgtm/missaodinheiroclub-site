@@ -1,0 +1,20 @@
+# Missão Dinheiro Club
+
+> Educação financeira para a família inteira. Produtos para pais ensinarem dinheiro aos filhos de 5 a 17 anos.
+
+## Produtos
+- [Livro digital "O futuro financeiro do seu filho começa com você"](https://missaodinheiroclub.com.br/livro/): livro de Rodrigo Brito, um método em 16 capítulos para ensinar dinheiro em casa, com 3 bônus. R$ 27,97, pagamento único, garantia de 7 dias.
+- [Trilha Dinheiro](https://missaodinheiroclub.com.br/jogo/): jogo de educação financeira para crianças, com os quatro potes Agora, Reserva, Sonho e Compartilhar.
+
+## Ferramentas gratuitas para pais
+- [Simulador de juros compostos](https://missaodinheiroclub.com.br/simulador/)
+- [Mesada](https://missaodinheiroclub.com.br/mesada/)
+- [Sonho](https://missaodinheiroclub.com.br/sonho/)
+- [Natal](https://missaodinheiroclub.com.br/natal/)
+- [O que ensinar em cada idade](https://missaodinheiroclub.com.br/idade/)
+- [Mercado](https://missaodinheiroclub.com.br/mercado/)
+
+## Observações
+- Não promete riqueza. As simulações são ilustrativas.
+- O conteúdo infantil não vende, não pede dados e não pressiona.
+- Privacidade: https://missaodinheiroclub.com.br/privacidade/

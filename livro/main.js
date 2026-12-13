@@ -224,3 +224,64 @@
     });
   }
 })();
+
+/* ---------- Livro que vira página (#por-dentro) ---------- */
+(function () {
+  'use strict';
+  var livro = document.querySelector('[data-lf-livro]');
+  if (!livro) return;
+  var folhas = Array.prototype.slice.call(livro.querySelectorAll('.lf-folha'));
+  var setas = document.querySelectorAll('[data-lf]');
+  var leg = document.querySelector('[data-lf-leg]');
+  var textos = Array.prototype.slice.call(document.querySelectorAll('.lf-textos li'));
+  var n = 0, total = folhas.length; // n = folhas viradas (0 a total)
+
+  function mostrar() {
+    folhas.forEach(function (f, i) {
+      var virada = i < n;
+      f.classList.toggle('virada', virada);
+      f.style.zIndex = virada ? (i + 1) : (total - i);
+    });
+    // livro fechado: capa centrada; no fim, a última página centrada
+    var dx = n === 0 ? -25 : (n === total ? 25 : 0);
+    livro.style.transform = 'translateX(' + dx + '%)';
+    // legenda: página da esquerda (verso da última virada) e da direita (frente da próxima)
+    var esq = n > 0 ? 2 * n - 1 : -1, dir = n < total ? 2 * n : -1;
+    var partes = [esq, dir].filter(function (k) { return k >= 0; });
+    leg.innerHTML = '';
+    partes.forEach(function (k) {
+      var p = document.createElement('p');
+      var s = document.createElement('strong');
+      s.textContent = textos[k].querySelector('strong').textContent;
+      p.appendChild(s);
+      p.appendChild(document.createTextNode(textos[k].textContent.replace(s.textContent, '').trim()));
+      leg.appendChild(p);
+    });
+    setas.forEach(function (b) {
+      var d = Number(b.getAttribute('data-lf'));
+      b.disabled = (d < 0 && n === 0) || (d > 0 && n === total);
+    });
+  }
+  function ir(d) { n = Math.max(0, Math.min(total, n + d)); mostrar(); }
+
+  setas.forEach(function (b) { b.addEventListener('click', function () { ir(Number(b.getAttribute('data-lf'))); }); });
+  livro.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); }
+  });
+  // clique na metade direita avança; na esquerda volta; arrastar também vira
+  var x0 = null, moveu = false;
+  livro.addEventListener('pointerdown', function (e) { x0 = e.clientX; moveu = false; });
+  livro.addEventListener('pointermove', function (e) { if (x0 !== null && Math.abs(e.clientX - x0) > 12) moveu = true; });
+  livro.addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (moveu && Math.abs(dx) > 40) { ir(dx < 0 ? 1 : -1); return; }
+    if (!moveu) {
+      var r = livro.getBoundingClientRect();
+      ir(e.clientX > r.left + r.width / 2 ? 1 : -1);
+    }
+  });
+  livro.addEventListener('pointercancel', function () { x0 = null; });
+  mostrar();
+})();
