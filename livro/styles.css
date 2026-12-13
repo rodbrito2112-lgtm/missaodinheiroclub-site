@@ -91,7 +91,7 @@ to{opacity:1;transform:none}
 
 /* Livro que vira página (#por-dentro) */
 .lf{width:100%;display:flex;flex-direction:column;align-items:center;gap:20px}
-.lf-livro{position:relative;width:min(880px,100%);aspect-ratio:1800/1275;perspective:2600px;transition:transform .8s cubic-bezier(.4,.1,.2,1);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:6px}
+.lf-livro{position:relative;width:min(640px,100%);aspect-ratio:1800/1275;perspective:2600px;transition:transform .8s cubic-bezier(.4,.1,.2,1);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:6px}
 .lf-livro:active{cursor:grabbing}
 .lf-folha{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
 .lf-folha.virada{transform:rotateY(-180deg)}
@@ -110,3 +110,19 @@ to{opacity:1;transform:none}
 .lf-textos{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:520px){.lf-controles{gap:8px}.lf-legenda{font-size:14px}}
 @media (prefers-reduced-motion: reduce){.lf-livro,.lf-folha{transition:none!important}}
+
+/* Reformulação 13/12: vídeo no topo, livro menor, barra de compra fixa */
+.h-vid{width:min(78%,280px);height:auto;display:block;border-radius:16px;background:#09274D;box-shadow:0 16px 32px rgba(9,39,77,.3)}
+@media (min-width:980px){.h-video .h-vid{width:min(100%,320px)!important;transform:none;margin:0 auto}}
+.barra-compra{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#09274D;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(9,39,77,.25);transform:translateY(110%);transition:transform .25s}
+.barra-compra.on{transform:none}
+.barra-in{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.barra-preco{font:900 22px/1 Nunito,sans-serif;color:#FFC12E}
+.barra-btn{background:#FFC12E;color:#09274D;text-decoration:none;font-weight:700;font-size:17px;padding:12px 26px;border-radius:999px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center}
+.barra-btn:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.barra-compra{transition:none}}
+#bonus{padding-top:56px!important;padding-bottom:56px!important}
+#bonus figure{max-width:280px!important}
+#capitulos,#simulador{padding-top:56px!important;padding-bottom:56px!important}
+.barra-preco{font-size:18px;line-height:1.25}.b-curto{display:none}
+@media (max-width:480px){.b-longo{display:none}.b-curto{display:inline}.barra-btn{padding:12px 20px;font-size:16px}}

@@ -285,3 +285,18 @@
   livro.addEventListener('pointercancel', function () { x0 = null; });
   mostrar();
 })();
+
+/* Barra de compra fixa: aparece depois do topo e some quando a oferta está na tela */
+(function () {
+  var b = document.querySelector('[data-barra]'); if (!b) return;
+  var topo = document.querySelector('.h-cta'), oferta = document.getElementById('oferta');
+  if (!topo || !oferta || !('IntersectionObserver' in window)) return;
+  b.hidden = false;
+  var rodape = document.querySelector('footer');
+  var passou = false, naOferta = false, noRodape = false;
+  function atualiza() { b.classList.toggle('on', passou && !naOferta && !noRodape && !document.querySelector('.mdc-cookies')); }
+  if (rodape) new IntersectionObserver(function (e) { noRodape = e[0].isIntersecting; atualiza(); }).observe(rodape);
+  setInterval(atualiza, 1000);
+  new IntersectionObserver(function (e) { passou = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; atualiza(); }).observe(topo);
+  new IntersectionObserver(function (e) { naOferta = e[0].isIntersecting; atualiza(); }).observe(oferta);
+})();

@@ -61,12 +61,12 @@
      Quando o vídeo existir: voltar o bloco do vídeo (cópia em referencia/index-antes-da-revisao.html) e o título "Assista antes de decidir".
      O bloco do vídeo leva id="video" e scroll-margin-top: 24px (pedido da Mídia paga: o anúncio da VSL abre /livro/?...&utm_content=vsl#video) -->
 <div class="h-video" style="width: 100%; max-width: 880px; display: flex; justify-content: center; margin-top: 6px">
-<img src="assets/capa-ebook.webp" width="600" height="900" fetchpriority="high" alt="Capa do livro O futuro financeiro do seu filho começa com você" style="width: min(70%, 260px); height: auto; display: block; border-radius: 8px; box-shadow: 0 16px 32px rgba(9, 39, 77, 0.3)">
+<video controls preload="metadata" playsinline poster="assets/o-que-vem-capa.webp" width="720" height="900" aria-label="Vídeo: o que vem com o livro e os 3 bônus" class="h-vid"><source src="assets/o-que-vem.mp4" type="video/mp4">Seu navegador não toca vídeo.</video>
 </div>
 </div>
 </section>
 
-<section id="por-dentro" aria-labelledby="por-dentro-titulo" style="background: #FFFFFF; padding: 64px 24px 56px">
+<section id="por-dentro" aria-labelledby="por-dentro-titulo" style="background: #FFFFFF; padding: 44px 24px 40px">
 <div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; align-items: center; text-align: center">
 <div style="max-width: 720px; display: flex; flex-direction: column; gap: 12px">
 <h2 id="por-dentro-titulo" style="margin: 0; font-family: Nunito, sans-serif; font-weight: 800; font-size: clamp(1.8rem, 3.2vw, 2.4rem); line-height: 1.2">Por dentro do livro</h2>
@@ -88,7 +88,6 @@
 </div>
 </section>
 
-<section id="uso-em-casa" style="padding: 8px 24px 56px"><div style="max-width: 520px; margin: 0 auto"><figure style="margin: 0"><div style="border-radius: 16px; overflow: hidden; border: 1px solid #EADFC9"><video controls preload="metadata" playsinline poster="assets/o-que-vem-capa.webp" width="720" height="900" aria-label="Vídeo: o que vem com o livro e os 3 bônus" style="width: 100%; height: auto; display: block; background: #09274D"><source src="assets/o-que-vem.mp4" type="video/mp4">Seu navegador não toca vídeo.</video></div></figure></div></section>
 
 <section id="incomodo" style="background: #09274D; color: #FFFFFF; padding: 88px 24px">
 <div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
@@ -422,6 +421,7 @@
 </footer>
 
 </div>
+<div class="barra-compra" data-barra hidden><div class="barra-in"><span class="barra-preco"><span class="b-longo">Livro digital + 3 bônus · </span><span class="b-curto">Digital · </span>R$ 27,97</span><a href="#oferta" class="barra-btn">Quero o livro</a></div></div>
 <script src="config.js"></script>
 <script src="main.js"></script>
 <script type="application/ld+json">
