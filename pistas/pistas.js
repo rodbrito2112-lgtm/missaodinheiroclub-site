@@ -5,9 +5,12 @@
   var CHECKOUT_PISTAS = 'https://pay.hotmart.com/I108547624A?off=iccs8sve';
   var links = document.querySelectorAll('[data-comprar]');
   var url = CHECKOUT_PISTAS;
-  try { var u = new URL(CHECKOUT_PISTAS); u.searchParams.set('sck', 'meta_pistas'); url = u.toString(); } catch (e) {}
+  // Origem: meta_pistas, ou meta_pistas_<código do anúncio> quando a visita veio de um anúncio (gravado pelo medicao.js).
+  var origem = 'meta_pistas';
+  try { var o = sessionStorage.getItem('mdc_origem') || ''; if (/^meta_pistas_[a-z0-9]{1,14}$/.test(o)) origem = o; } catch (e) {}
+  try { var u = new URL(CHECKOUT_PISTAS); u.searchParams.set('sck', origem); url = u.toString(); } catch (e) {}
   links.forEach(function (a) {
     if (url) a.setAttribute('href', url);
-    a.addEventListener('click', function () { if (window.gtag) window.gtag('event', 'begin_checkout', { origem: 'meta_pistas' }); });
+    a.addEventListener('click', function () { if (window.gtag) window.gtag('event', 'begin_checkout', { origem: origem }); });
   });
 })();
