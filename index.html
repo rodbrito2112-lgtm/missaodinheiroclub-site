@@ -40,7 +40,8 @@
     <button type="button" class="menu-botao" aria-controls="menu" aria-expanded="false" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="menu" id="menu" aria-label="Principal">
       <button type="button" class="menu-botao menu-fechar" aria-label="Fechar o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <a href="#experiencias">Experiências</a>
+      <a href="#gratis">Simulador grátis</a>
+      <a href="#o-livro">O livro</a>
       <a href="#proposta">Nossa proposta</a>
       <a href="#quem-criou">Quem criou</a>
       <a href="#contato">Contato</a>
@@ -56,7 +57,7 @@
     <div class="hero-texto">
       <h1>Seu filho aprende a lidar com dinheiro. E você aprende junto.</h1>
       <p class="hero-sub">Uma compra no mercado. Um pedido de presente. Um sonho para realizar. Transforme situações do dia a dia em aprendizado com livros, histórias e ferramentas para a família.</p>
-      <div class="hero-acoes"><a href="livro/" class="btn">Conhecer o livro</a><a href="#experiencias" class="link-texto">Ver tudo o que o Club tem</a></div>
+      <div class="hero-acoes"><a href="livro/" class="btn">Conhecer o livro</a><a href="#gratis" class="link-texto">Faça a simulação grátis</a></div>
     </div>
     <div class="hero-visual">
       <img src="assets/pacote-completo-800.webp" width="800" height="553" alt="O livro O futuro financeiro do seu filho começa com você e os 3 bônus: cartões das missões, mapa das idades e planilha" fetchpriority="high">
@@ -82,14 +83,22 @@
   </div>
 </section>
 
-<!-- 3. Experiências -->
-<section class="secao" id="experiencias" aria-labelledby="exp-titulo">
+
+<!-- Comece de graça (nova, 15/12; textos dos cartões = descrições já aprovadas de cada página; título e intro aguardam a Copy) -->
+<section class="secao secao-clara" id="gratis" aria-labelledby="gratis-titulo">
   <div class="faixa">
     <div class="sec-cabeca">
-      <h2 id="exp-titulo">Várias formas de aprender. Um propósito em comum.</h2>
-      <p>Conheça as experiências do Club e escolha a que combina com o momento da sua família.</p>
+      <h2 id="gratis-titulo">Simulador grátis</h2>
+      <p>Veja na prática o que o tempo faz com o dinheiro.</p>
     </div>
+    <ul class="gratis-lista">
+<li><a href="simulador/"><strong>Quanto vale começar cedo?</strong><span>Simulador gratuito para pais: mexa no valor por mês, na idade e no prazo e veja quanto o tempo pesa nos juros compostos. Simulação, não promessa.</span></a></li>
+    </ul>
+  </div>
+</section>
 
+<section class="secao" id="o-livro" aria-label="O livro">
+  <div class="faixa">
     <!-- Livro com bônus -->
     <article class="exp" id="livro" aria-labelledby="livro-titulo">
       <div class="exp-visual exp-visual-livro">
@@ -107,78 +116,11 @@
       <div class="exp-bonus">
         <p class="exp-bonus-tit">Acompanha o livro</p>
         <ul class="bonus-lista">
-          <li><a href="livro/#bonus"><img src="assets/bonus-jogo-pistas.webp" width="800" height="480" alt="" loading="lazy" decoding="async"><span>Cartas do Pistas e kit da família · vendido à parte ou junto com o livro, na hora de pagar</span></a></li>
           <li><a href="livro/#bonus"><img src="assets/bonus-cartoes-missoes.webp" width="800" height="591" alt="" loading="lazy" decoding="async"><span>Cartões das missões da semana</span></a></li>
           <li><a href="livro/#bonus"><img src="assets/bonus-mapa-idades.webp" width="800" height="566" alt="" loading="lazy" decoding="async"><span>Mapa do que ensinar em cada idade</span></a></li>
+          <li><a href="livro/#bonus"><img src="livro/assets/planilha-simulador.webp" width="1200" height="880" alt="" loading="lazy" decoding="async"><span>Planilha de planejamento e simulação</span></a></li>
         </ul>
-      </div>
-    </article>
-
-    <!-- Planilha -->
-    <article class="exp exp-inv" id="planilha" aria-labelledby="planilha-titulo">
-      <div class="exp-visual exp-visual-plano" role="img" aria-label="Ilustração: um valor guardado todo mês cresce com o passar dos anos">
-        <div class="plano" aria-hidden="true">
-          <p class="plano-tag">Ilustração, não é promessa de rendimento</p>
-          <p class="plano-res">Guardar um pouco todo mês</p>
-          <div class="tempo">
-            <div><i style="height:14%"></i><span>1 ano</span></div>
-            <div><i style="height:30%"></i><span>5 anos</span></div>
-            <div><i style="height:55%"></i><span>10 anos</span></div>
-            <div><i style="height:100%"></i><span>20 anos</span></div>
-          </div>
-          <p class="plano-falta">Quanto mais tempo, mais o dinheiro guardado trabalha.</p>
-        </div>
-      </div>
-      <div class="exp-txt">
-        <p class="selo">Planilha de planejamento e simulação · bônus do livro</p>
-        <h3 id="planilha-titulo">Veja o dinheiro crescer. Planeje o que vocês querem conquistar.</h3>
-        <p>Explore com seu filho como pequenas contribuições podem crescer ao longo do tempo. Planejem um objetivo para daqui a 5 anos, ou escolham outro prazo, e comparem cenários com diferentes valores e taxas de juros, inclusive sem rendimentos.</p>
-        <p class="exp-pergunta">É uma simulação para aprender, não uma promessa de rendimento.</p>
-        <div class="exp-acoes">
-          <a href="livro/#bonus" class="link-texto">Ver na página do livro</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- Desenho -->
-    <article class="exp" id="episodio" aria-labelledby="desenho-titulo">
-      <div class="exp-visual exp-visual-video">
-        <div class="video" id="video" data-id="iwIQv-9KKnE">
-          <button type="button" class="video-capa" id="video-play" aria-label="Assistir ao episódio 1, O Mistério das 12 Moedas">
-            <img src="assets/ep01-miniatura.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
-            <span class="video-play" aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-      <div class="exp-txt">
-        <p class="selo">Desenho da Turminha · grátis no YouTube</p>
-        <h3 id="desenho-titulo">Uma história hoje. Uma conversa que continua depois.</h3>
-        <p>Acompanhem a Turminha e usem as situações dos episódios para conversar sobre escolhas, desejos e dinheiro. Comece pelo episódio 1, O Mistério das 12 Moedas.</p>
-        <div class="exp-acoes">
-          <a href="https://www.youtube.com/channel/UC_r9yEVi3Tl_Zd3OXeg3oZQ" target="_blank" rel="noopener" class="btn btn-fantasma">Conhecer o desenho</a>
-        </div>
-        <p class="exp-nota">O vídeo abre pelo YouTube no modo sem cookies, só depois do clique.</p>
-      </div>
-    </article>
-
-    <!-- Aplicativo e Trilha Dinheiro -->
-    <article class="exp exp-inv" id="aplicativo" aria-labelledby="app-titulo">
-      <div class="exp-visual exp-visual-jogo" role="img" aria-label="Pergunta da Trilha Dinheiro: a Mel ganhou R$ 100 da avó e R$ 50 de mesada e comprou algo de R$ 40. Quanto sobrou?">
-        <div class="tela" aria-hidden="true">
-          <div class="tela-topo"><span></span><b><svg><use href="#moeda"/></svg>12</b></div>
-          <div class="tela-q"><img src="assets/mel-idle.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><p>Mel ganhou R$ 100 da avó e R$ 50 de mesada. Depois comprou algo de R$ 40. Quanto sobrou?</p></div>
-          <span class="tela-op tela-ok">R$ 110</span>
-          <span class="tela-op">R$ 150</span>
-          <span class="tela-op">R$ 90</span>
-        </div>
-      </div>
-      <div class="exp-txt">
-        <div class="selos"><p class="selo">Trilha Dinheiro</p><p class="selo selo-dev">Aplicativo em desenvolvimento</p></div>
-        <h3 id="app-titulo">O aprendizado já pode começar.</h3>
-        <p>Estamos desenvolvendo o aplicativo do Missão Dinheiro Club. Enquanto ele não chega, você e seu filho já podem experimentar a Trilha Dinheiro pelo navegador e conhecer um pouco da proposta.</p>
-        <div class="exp-acoes">
-          <a href="jogo/" class="btn btn-fantasma">Experimentar a Trilha Dinheiro</a>
-        </div>
+        <p class="exp-opcional">Opcional: as cartas do Pistas e o kit da família, vendidos à parte ou junto com o livro, na hora de pagar.</p>
       </div>
     </article>
   </div>
@@ -242,6 +184,46 @@
       <li style="--c:#12B8BB"><img src="assets/natty-idle.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><strong>Natty</strong><span>Responsável</span></li>
       <li style="--c:#FFC12E"><img src="assets/rodrigo-idle.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><strong>Rodrigo</strong><span>Responsável</span></li>
     </ul>
+    <!-- Desenho -->
+    <article class="exp" id="episodio" aria-labelledby="desenho-titulo">
+      <div class="exp-visual exp-visual-video">
+        <div class="video" id="video" data-id="iwIQv-9KKnE">
+          <button type="button" class="video-capa" id="video-play" aria-label="Assistir ao episódio 1, O Mistério das 12 Moedas">
+            <img src="assets/ep01-miniatura.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+            <span class="video-play" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <div class="exp-txt">
+        <p class="selo">Desenho da Turminha · grátis no YouTube</p>
+        <h3 id="desenho-titulo">Uma história hoje. Uma conversa que continua depois.</h3>
+        <p>Acompanhem a Turminha e usem as situações dos episódios para conversar sobre escolhas, desejos e dinheiro. Comece pelo episódio 1, O Mistério das 12 Moedas.</p>
+        <div class="exp-acoes">
+          <a href="https://www.youtube.com/channel/UC_r9yEVi3Tl_Zd3OXeg3oZQ" target="_blank" rel="noopener" class="btn btn-fantasma">Conhecer o desenho</a>
+        </div>
+        <p class="exp-nota">O vídeo abre pelo YouTube no modo sem cookies, só depois do clique.</p>
+      </div>
+    </article>
+    <!-- Aplicativo e Trilha Dinheiro -->
+    <article class="exp exp-inv" id="aplicativo" aria-labelledby="app-titulo">
+      <div class="exp-visual exp-visual-jogo" role="img" aria-label="Pergunta da Trilha Dinheiro: a Mel ganhou R$ 100 da avó e R$ 50 de mesada e comprou algo de R$ 40. Quanto sobrou?">
+        <div class="tela" aria-hidden="true">
+          <div class="tela-topo"><span></span><b><svg><use href="#moeda"/></svg>12</b></div>
+          <div class="tela-q"><img src="assets/mel-idle.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><p>Mel ganhou R$ 100 da avó e R$ 50 de mesada. Depois comprou algo de R$ 40. Quanto sobrou?</p></div>
+          <span class="tela-op tela-ok">R$ 110</span>
+          <span class="tela-op">R$ 150</span>
+          <span class="tela-op">R$ 90</span>
+        </div>
+      </div>
+      <div class="exp-txt">
+        <div class="selos"><p class="selo">Trilha Dinheiro</p><p class="selo selo-dev">Aplicativo em desenvolvimento</p></div>
+        <h3 id="app-titulo">O aprendizado já pode começar.</h3>
+        <p>Estamos desenvolvendo o aplicativo do Missão Dinheiro Club. Enquanto ele não chega, você e seu filho já podem experimentar a Trilha Dinheiro pelo navegador e conhecer um pouco da proposta.</p>
+        <div class="exp-acoes">
+          <a href="jogo/" class="btn btn-fantasma">Experimentar a Trilha Dinheiro</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -274,9 +256,9 @@
     </div>
     <div class="fecho-txt">
       <h2 id="fecho-titulo">A próxima conversa sobre dinheiro pode começar hoje.</h2>
-      <p>Escolha uma experiência e encontre uma forma de aprender junto com seu filho.</p>
+      <p>Comece pelo livro e encontre uma forma de aprender junto com seu filho.</p>
     </div>
-    <a href="#experiencias" class="btn">Escolher uma experiência</a>
+    <a href="livro/" class="btn">Conhecer o livro</a>
   </div>
 </section>
 
@@ -292,7 +274,7 @@
     <nav aria-label="Experiências">
       <p class="rodape-tit">Experiências</p>
       <a href="livro/">O livro e os bônus</a>
-      <a href="#planilha">A planilha</a>
+      <a href="livro/#bonus">A planilha</a>
       <a href="https://www.youtube.com/channel/UC_r9yEVi3Tl_Zd3OXeg3oZQ" target="_blank" rel="noopener">O desenho no YouTube</a>
       <a href="jogo/">Trilha Dinheiro</a>
     </nav>
