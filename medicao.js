@@ -24,11 +24,13 @@
     var campanha = (q.get('utm_campaign') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     // Anúncios do R3/R4: o código do anúncio (utm_content) vai junto no sck (só a-z, 0-9 e _, até 30 caracteres).
     var codigo = conteudo.replace(/[^a-z0-9]/g, '').slice(0, 14);
+    // Versão B da página do livro (/livro-b/): o rótulo leva um "b" (meta_livrob_<anúncio>) para separar as vendas no relatório da Hotmart.
+    var livroPre = /^\/livro-b\//.test(location.pathname) ? 'meta_livrob' : 'meta_livro';
     var sckUrl = (q.get('sck') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 30);
     var origem = fonte === 'google' ? 'google'
-      : fonte === 'meta' ? (campanha === 'livrovenda' && codigo ? 'meta_livro_' + codigo
+      : fonte === 'meta' ? (campanha === 'livrovenda' && codigo ? livroPre + '_' + codigo
         : campanha === 'pistasvenda' && codigo ? 'meta_pistas_' + codigo
-        : conteudo === 'livro' ? 'meta_livro' : conteudo === 'vsl' ? 'meta_vsl' : conteudo === 'tempo' ? 'meta_tempo' : (sckUrl || 'meta_casa'))
+        : conteudo === 'livro' ? livroPre : conteudo === 'vsl' ? 'meta_vsl' : conteudo === 'tempo' ? 'meta_tempo' : (sckUrl || 'meta_casa'))
       : fonte === 'email' ? 'email'
       : fonte === 'instagram' && meio === 'dm' ? 'ig-dm-' + (conteudo.replace(/[^a-z0-9]/g, '') || 'geral')
       : fonte === 'bio' ? 'bio-' + (meio.replace(/[^a-z0-9]/g, '') || 'geral')
@@ -47,8 +49,12 @@
   // ID do Meta Pixel (só números, lido no Gerenciador de Eventos). Enquanto for 'PIXEL_ID' o pixel não existe:
   // nada é carregado e o aviso de cookies continua falando só do Google Analytics.
   var PIXEL_ID = '1507641938097273';
+  // Microsoft Clarity (mapa de calor e gravações): ID do projeto, que o Rodrigo copia do painel do Clarity. Enquanto for 'CLARITY_ID', não carrega.
+  // Só nas páginas para adultos abaixo, só depois do aceite da medição de visitas (o mesmo botão do Google Analytics), com tudo o que se digita mascarado.
+  var CLARITY_ID = 'CLARITY_ID';
+  var PAGINAS_CLARITY = ['/', '/livro/', '/livro-b/', '/mesada/', '/13/'];
   // O pixel só roda nestas páginas, todas para adultos. Nunca em /jogo/ nem em qualquer página ou tela para criança.
-  var PAGINAS_PIXEL = ['/', '/livro/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
+  var PAGINAS_PIXEL = ['/', '/livro/', '/livro-b/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
   var caminho = location.pathname.replace(/index\.html$/, '');
   var PIXEL_NA_PAGINA = /^[0-9]{8,20}$/.test(PIXEL_ID) && PAGINAS_PIXEL.indexOf(caminho) > -1;
 
@@ -117,7 +123,7 @@
     window.fbq('set', 'autoConfig', false, PIXEL_ID);
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
-    if (caminho === '/livro/') window.fbq('track', 'ViewContent', { content_name: 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
+    if (caminho === '/livro/' || caminho === '/livro-b/') window.fbq('track', 'ViewContent', { content_name: 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
     if (caminho === '/pistas/') window.fbq('track', 'ViewContent', { content_name: 'pistas', content_type: 'product', value: 27.97, currency: 'BRL' });
   }
   function desligarPixel() {
@@ -138,8 +144,31 @@
   };
 
   var carregado = false;
+  var clarityCarregado = false;
+  function ligarClarity() {
+    if (clarityCarregado || !/^[a-z0-9]{8,12}$/.test(CLARITY_ID) || PAGINAS_CLARITY.indexOf(caminho) < 0) return;
+    clarityCarregado = true;
+    document.querySelectorAll('form, input, textarea, select').forEach(function (el) { el.setAttribute('data-clarity-mask', 'True'); });
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CLARITY_ID);
+    window.clarity('consent');
+  }
+  function apagarCookiesClarity() {
+    if (window.clarity) { try { window.clarity('consent', false); } catch (e) {} }
+    var dominios = ['', location.hostname, '.' + location.hostname.replace(/^www\./, '')];
+    document.cookie.split(';').forEach(function (c) {
+      var nome = c.split('=')[0].trim();
+      if (['_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM'].indexOf(nome) < 0) return;
+      dominios.forEach(function (d) { document.cookie = nome + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+    });
+  }
+
   function ligar() {
     gtag('consent', 'update', { analytics_storage: 'granted' });
+    ligarClarity();
     if (carregado) return;
     carregado = true;
     var s = document.createElement('script');
@@ -166,6 +195,7 @@
   function desligar() {
     gtag('consent', 'update', { analytics_storage: 'denied' });
     apagarCookiesGA();
+    apagarCookiesClarity();
   }
 
   // ---------- Eventos (só são enviados com consentimento) ----------
@@ -195,6 +225,20 @@
     if (play) evento('assistir_episodio', play);
   }, true);
 
+  // ---------- Profundidade de rolagem (18/12): 25, 50 e 75% da página, só em /livro/ e /livro-b/, só com o aceite do Google Analytics ----------
+  if (caminho === '/livro/' || caminho === '/livro-b/') {
+    var marcos = [25, 50, 75], enviados = {};
+    var checarRolagem = function () {
+      var alto = document.documentElement.scrollHeight - window.innerHeight;
+      if (alto <= 0) return;
+      var pct = (window.pageYOffset / alto) * 100;
+      marcos.forEach(function (m) {
+        if (pct >= m && !enviados[m] && lerEscolha() === 'aceito') { enviados[m] = true; gtag('event', 'rolagem_pagina', { percentual: m, versao: caminho === '/livro-b/' ? 'b' : 'a' }); }
+      });
+    };
+    window.addEventListener('scroll', checarRolagem, { passive: true });
+  }
+
   // ---------- Aviso de cookies ----------
   var css = '' +
     '.mdc-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;' +
@@ -210,7 +254,15 @@
     '.mdc-cookies button{flex:1 1 140px;min-height:44px;border-radius:10px;border:2px solid #FFFFFF;background:transparent;' +
     'color:#FFFFFF;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}' +
     '.mdc-cookies button:hover{background:#FFFFFF;color:#09274D}' +
-    '.mdc-cookies button:focus-visible{outline:3px solid #FFC12E;outline-offset:2px}';
+    '.mdc-cookies button:focus-visible{outline:3px solid #FFC12E;outline-offset:2px}' +
+    '.mdc-cookies.mdc-faixa{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;border-width:2px 0 0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.35)}' +
+    '.mdc-faixa-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:960px;margin:0 auto}' +
+    '.mdc-faixa-in p{flex:1 1 260px;font-size:13px;line-height:1.35}' +
+    '.mdc-cookies button.mdc-link{flex:none;display:inline-block;min-height:32px;border:0;background:none;color:#FFC12E;text-decoration:underline;padding:0 4px;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+    '.mdc-cookies button.mdc-link:hover{background:none;color:#FFFFFF}' +
+    '.mdc-faixa-in .mdc-cookies-botoes{margin:0;width:100%;flex-wrap:nowrap;gap:8px}' +
+    '.mdc-faixa .mdc-cookies-botoes button{flex:1 1 0;min-width:0;padding:0 6px;font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}' +
+    '@media (min-width:700px){.mdc-faixa-in .mdc-cookies-botoes{width:auto}.mdc-faixa .mdc-cookies-botoes button{flex:none;padding:0 20px}}';
 
   var aviso;
   function montarAviso() {
@@ -234,6 +286,15 @@
         '<button type="button" data-escolha="tudo">Aceitar tudo</button>' +
         '<button type="button" data-escolha="salvar">Salvar minha escolha</button>' +
         '</div>';
+      if (window.MDC_COOKIES_FAIXA) {
+        // Versão B da página do livro: faixa curta no rodapé; as caixas e o texto completo ficam atrás de "Escolher".
+        aviso.classList.add('mdc-faixa');
+        aviso.setAttribute('aria-label', 'Cookies e anúncios');
+        aviso.removeAttribute('aria-labelledby');
+        aviso.innerHTML = '<div class="mdc-faixa-in" data-faixa><p>O pixel da Meta já está ligado nesta página para medir anúncios. Se recusar, apagamos os cookies dele e paramos os envios. <button type="button" class="mdc-link" data-escolha="escolher">Escolher</button></p>' +
+          '<div class="mdc-cookies-botoes"><button type="button" data-escolha="nada">Recusar</button><button type="button" data-escolha="tudo">Aceitar</button></div></div>' +
+          '<div data-cheio hidden>' + aviso.innerHTML + '</div>';
+      }
     } else {
       aviso.innerHTML =
         '<h2 id="mdc-cookies-titulo">Podemos medir as visitas?</h2>' +
@@ -248,6 +309,7 @@
       var b = e.target.closest('[data-escolha]');
       if (!b) return;
       var v = b.getAttribute('data-escolha');
+      if (v === 'escolher') { mostrarCheio(); return; }
       var ga, meta;
       if (v === 'salvar') { ga = aviso.querySelector('#mdc-op-ga').checked; meta = aviso.querySelector('#mdc-op-meta').checked; }
       else if (v === 'tudo') { ga = true; meta = true; }
@@ -264,12 +326,22 @@
     document.body.appendChild(aviso);
   }
 
-  function abrirAviso() {
+  function mostrarCheio() {
+    var f = aviso.querySelector('[data-faixa]'), c = aviso.querySelector('[data-cheio]');
+    if (!f || !c) return;
+    f.hidden = true; c.hidden = false;
+    aviso.classList.remove('mdc-faixa'); aviso.classList.add('mdc-cheio');
+    aviso.setAttribute('aria-labelledby', 'mdc-cookies-titulo');
+    var h = c.querySelector('button'); if (h) h.focus();
+  }
+
+  function abrirAviso(cheio) {
     if (!aviso) montarAviso();
     var g = aviso.querySelector('#mdc-op-ga'), m = aviso.querySelector('#mdc-op-meta');
     if (g) g.checked = lerEscolha() === 'aceito';
     if (m) m.checked = lerEscolhaMeta() === 'aceito';
     aviso.hidden = false;
+    if (cheio) mostrarCheio();
   }
 
   var escolha = lerEscolha();
@@ -281,8 +353,8 @@
     document.querySelectorAll('[data-cookies]').forEach(function (el) {
       el.addEventListener('click', function (e) {
         e.preventDefault();
-        abrirAviso();
-        var b = aviso.querySelector('button');
+        abrirAviso(true);
+        var b = aviso.querySelector('[data-cheio]:not([hidden]) button') || aviso.querySelector('button');
         if (b) b.focus();
       });
     });
