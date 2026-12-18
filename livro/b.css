@@ -1,0 +1,27 @@
+/* Versão B da página do livro (18/12): primeira tela com produto, preço e garantia */
+.hb{padding:20px 20px 28px}
+.hb-in{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+.hb-titulo{margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(1.65rem,6.2vw,3rem);line-height:1.12;max-width:760px;text-wrap:balance}
+.hb-capa{display:block;width:min(74%,430px);height:auto;filter:drop-shadow(0 14px 18px rgba(9,39,77,.22))}
+.hb-linha{margin:0;font-size:15px;font-weight:600;color:#3D4F66}
+.hb-cta{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.hb-btn{background:#FFC12E;color:#09274D;text-decoration:none;font-weight:800;font-size:19px;padding:16px 28px;border-radius:999px;min-height:56px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;width:min(100%,420px);transition:transform .15s}
+.hb-btn:hover{transform:translateY(-2px)}
+.hb-btn:active{transform:translateY(1px)}
+.hb-btn:focus-visible{outline:3px solid #09274D;outline-offset:3px}
+.hb-selo{margin:0;display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#3D4F66}
+@media (min-width:900px){
+  .hb{padding:48px 24px 56px}
+  .hb-in{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"t i" "l i" "b i";column-gap:56px;row-gap:16px;justify-items:start;text-align:left;align-content:center}
+  .hb-titulo{grid-area:t}
+  .hb-linha{grid-area:l}
+  .hb-cta{grid-area:b;align-items:flex-start}
+  .hb-capa{grid-area:i;width:100%;align-self:center}
+}
+@media (prefers-reduced-motion:reduce){.hb-btn{transition:none}}
+.barra-btn{font-family:Inter,system-ui,sans-serif}
+.hb-sub{margin:0;font-size:15px;line-height:1.45;color:#3D4F66;max-width:640px}
+.hb-pag{margin:0;font-size:13px;color:#3D4F66}
+@media (min-width:900px){.hb-sub{grid-area:s;font-size:17px}.hb-in{grid-template-areas:"t i" "s i" "l i" "b i"}}
+@media (max-width:899px){.hb-in{gap:10px}.hb{padding-top:14px}}
+@media (min-width:900px){.hb-capa{width:100%}}

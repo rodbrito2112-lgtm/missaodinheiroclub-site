@@ -233,7 +233,7 @@
       if (alto <= 0) return;
       var pct = (window.pageYOffset / alto) * 100;
       marcos.forEach(function (m) {
-        if (pct >= m && !enviados[m] && lerEscolha() === 'aceito') { enviados[m] = true; gtag('event', 'rolagem_pagina', { percentual: m, versao: caminho === '/livro-b/' ? 'b' : 'a' }); }
+        if (pct >= m && !enviados[m] && lerEscolha() === 'aceito') { enviados[m] = true; gtag('event', 'rolagem_pagina', { percentual: m, versao: (window.MDC_COOKIES_FAIXA || caminho === '/livro-b/') ? 'b' : 'a' }); }
       });
     };
     window.addEventListener('scroll', checarRolagem, { passive: true });

@@ -286,19 +286,25 @@
   mostrar();
 })();
 
-/* Barra de compra fixa: aparece depois do topo e some quando a oferta está na tela */
+/* Barra de compra fixa (versão B): aparece na primeira rolagem, fica acima da faixa de cookies e some na oferta e no rodapé */
 (function () {
   var b = document.querySelector('[data-barra]'); if (!b) return;
-  var topo = document.querySelector('.h-cta'), oferta = document.getElementById('oferta');
-  if (!topo || !oferta || !('IntersectionObserver' in window)) return;
+  var oferta = document.getElementById('oferta'), rodape = document.querySelector('footer');
   b.hidden = false;
-  var rodape = document.querySelector('footer');
-  var passou = false, naOferta = false, noRodape = false;
-  function atualiza() { b.classList.toggle('on', passou && !naOferta && !noRodape && !document.querySelector('.mdc-cookies')); }
-  if (rodape) new IntersectionObserver(function (e) { noRodape = e[0].isIntersecting; atualiza(); }).observe(rodape);
-  setInterval(atualiza, 1000);
-  new IntersectionObserver(function (e) { passou = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; atualiza(); }).observe(topo);
-  new IntersectionObserver(function (e) { naOferta = e[0].isIntersecting; atualiza(); }).observe(oferta);
+  var rolou = false, naOferta = false, noRodape = false;
+  function atualiza() {
+    var av = document.querySelector('.mdc-cookies:not([hidden])');
+    var cheio = !!(av && av.classList.contains('mdc-cheio'));
+    b.style.bottom = (av && !cheio) ? av.offsetHeight + 'px' : '0';
+    b.classList.toggle('on', rolou && !naOferta && !noRodape && !cheio);
+  }
+  window.addEventListener('scroll', function () { rolou = window.pageYOffset > 60; atualiza(); }, { passive: true });
+  window.addEventListener('resize', atualiza);
+  if ('IntersectionObserver' in window) {
+    if (oferta) new IntersectionObserver(function (e) { naOferta = e[0].isIntersecting; atualiza(); }).observe(oferta);
+    if (rodape) new IntersectionObserver(function (e) { noRodape = e[0].isIntersecting; atualiza(); }).observe(rodape);
+  }
+  setInterval(atualiza, 400);
 })();
 
 /* Bônus lado a lado: setas movem um cartão por vez */
