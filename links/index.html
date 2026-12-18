@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Links | Missão Dinheiro Club</title>
+<title>Materiais grátis | Missão Dinheiro Club</title>
 <link rel="canonical" href="https://missaodinheiroclub.com.br/links/">
 <meta name="theme-color" content="#FFF8EC">
 <link rel="icon" type="image/png" sizes="32x32" href="../livro/assets/favicon-32.png">
@@ -27,6 +27,19 @@ h1{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:1.5rem;line-
 .botao.destaque{background:#FFC12E;border-color:#FFC12E}
 .rodape{font-size:.875rem;color:#3D4F66}
 .rodape a{color:#09274D}
+h2{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:1.125rem;text-align:left;width:100%}
+.mats{width:100%;display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.mat a{display:block;text-align:left;padding:14px 18px;border-radius:18px;border:2px solid #09274D;background:#fff;color:#09274D;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.mat a:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(9,39,77,.16)}
+.mat a:focus-visible{outline:3px solid #12B8BB;outline-offset:3px}
+.mat strong{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:1.0625rem;line-height:1.25}
+.mat span{display:block;margin-top:4px;font-size:.9375rem;line-height:1.4;color:#3D4F66}
+.mat .ir{display:none;margin-top:10px;font-family:Nunito,sans-serif;font-weight:800;font-size:1rem}
+.mat.pedido a{background:#FFC12E;border-color:#FFC12E;padding:18px 20px}
+.mat.pedido span{color:#09274D}
+.mat.pedido .ir{display:block}
+.pedido-rotulo{display:none;width:100%;text-align:left;font-weight:700;font-size:.9375rem;margin:0}
+.livro-cartao{width:100%}
 @media (prefers-reduced-motion:reduce){.botao{transition:none}.botao:hover{transform:none}}
 </style>
 </head>
@@ -34,29 +47,60 @@ h1{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:1.5rem;line-
 <main>
 <img class="logo" src="../livro/assets/logo-missao-dinheiro-club.webp" width="150" height="102" alt="Missão Dinheiro Club">
 <h1>Educação financeira para a família inteira</h1>
+<p class="pedido-rotulo" id="pedido-rotulo">Aqui está o que você pediu:</p>
+<ul class="mats" id="mats-pedido" aria-label="Material pedido"></ul>
 <ul class="botoes">
-<!-- DESTAQUE DA ÉPOCA: para trocar (Natal, volta às aulas...), edite só este item: href, data-slot e o texto. -->
-<li><a class="botao destaque" data-slot="natal" href="../bonus-natal/">🎄 Missão Natal Inteligente (grátis)</a></li>
-<li><a class="botao" data-slot="livro" href="../livro/">📘 O livro para os pais</a></li>
-<li><a class="botao" data-slot="jogo" href="../jogo/">🎮 Trilha Dinheiro: o jogo para as crianças</a></li>
+<li><a class="botao destaque" data-slot="livro" href="../livro/">O livro para os pais</a></li>
+</ul>
+<h2>Materiais grátis</h2>
+<ul class="mats" id="mats">
+<li class="mat" data-palavra="mesada"><a data-slot="mesada" href="../mesada/"><strong>Calculadora de mesada</strong><span>Divida a mesada nos 4 potes (Agora, Reserva, Sonho e Compartilhar) e veja quanto cada um junta em um ano. Com dicas para combinar a mesada em casa.</span><span class="ir">Abrir a calculadora</span></a></li>
+<li class="mat" data-palavra="janeiro 13"><a data-slot="13" href="../13/"><strong>Checklist do 13º</strong><span>5 passos para aproveitar dezembro sem comprometer janeiro. PDF de 2 páginas, para imprimir.</span><span class="ir">Abrir o checklist</span></a></li>
+<li class="mat" data-palavra="tempo simulador"><a data-slot="simulador" href="../simulador/"><strong>Simulador: quanto vale o tempo</strong><span>Mexa no valor por mês, na idade e no prazo e veja quanto o tempo pesa. Simulação, não promessa.</span><span class="ir">Abrir o simulador</span></a></li>
+<li class="mat" data-palavra="natal"><a data-slot="natal" href="../natal/"><strong>A regra dos 4 presentes</strong><span>Checklist de 1 página para montar a lista de Natal com seu filho.</span><span class="ir">Abrir o checklist</span></a></li>
+<li class="mat" data-palavra="natal bonus"><a data-slot="bonus-natal" href="../bonus-natal/"><strong>Missão Natal Inteligente</strong><span>7 missões para transformar o Natal e as férias em aprendizado para a família.</span><span class="ir">Abrir as missões</span></a></li>
+<li class="mat" data-palavra="sonho"><a data-slot="sonho" href="../sonho/"><strong>Planejador do Sonho</strong><span>Veja em quantas semanas seu filho chega ao que ele quer e imprima um quadro para pintar a cada semana.</span><span class="ir">Abrir o planejador</span></a></li>
+<li class="mat" data-palavra="mercado"><a data-slot="mercado" href="../mercado/"><strong>O detetive do preço</strong><span>Missão de 1 página para fazer no mercado com crianças de 6 a 12 anos: comparar dois produtos e achar o mais barato.</span><span class="ir">Abrir a missão</span></a></li>
+<li class="mat" data-palavra="idade"><a data-slot="idade" href="../idade/"><strong>O que dizer sobre dinheiro em cada idade</strong><span>Folha dos 5 aos 17 anos: uma frase para usar hoje, uma atividade de 5 minutos e um sinal de que seu filho está aprendendo.</span><span class="ir">Abrir a folha</span></a></li>
+</ul>
+<ul class="botoes">
+<li><a class="botao" data-slot="jogo" href="../jogo/">Trilha Dinheiro: o jogo para as crianças</a></li>
 <li><a class="botao" data-slot="site" href="../">Conheça o Missão Dinheiro Club</a></li>
 </ul>
 <p class="rodape"><a href="../privacidade/">Política de privacidade</a> · <a href="#cookies" data-cookies>Preferências de cookies</a></p>
+<script>window.MDC_COOKIES_FAIXA=true;</script>
 <script src="../medicao.js"></script>
 </main>
 <script>
-/* Marca os links com a origem da bio. Use ?r=tiktok, ?r=youtube ou ?r=instagram na URL da bio.
-   Só lê o endereço desta página e escreve nos links: não guarda nada, não usa cookie, não envia dado. */
+/* Marca os links com a origem. Bio: ?r=tiktok|youtube|instagram. Direct do Instagram: ?utm_source=instagram&utm_medium=dm&utm_content=<palavra>
+   (a palavra pedida sobe para o topo e a origem ig-dm-<palavra> segue para a página aberta). Só lê o endereço e escreve nos links: não guarda nada. */
 (function () {
   try {
+    var q = new URLSearchParams(location.search);
+    var dm = (q.get('utm_source') || '').toLowerCase() === 'instagram' && (q.get('utm_medium') || '').toLowerCase() === 'dm';
+    var palavra = (q.get('utm_content') || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (dm && palavra) {
+      var lista = document.getElementById('mats'), topo = document.getElementById('mats-pedido');
+      var achado = Array.prototype.filter.call(lista.children, function (li) { return (' ' + li.getAttribute('data-palavra') + ' ').indexOf(' ' + palavra + ' ') > -1; })[0];
+      if (achado) {
+        achado.classList.add('pedido'); topo.appendChild(achado);
+        document.getElementById('pedido-rotulo').style.display = 'block';
+      }
+    }
     var redes = ['tiktok', 'youtube', 'instagram'];
-    var r = (new URLSearchParams(location.search).get('r') || '').toLowerCase();
+    var r = (q.get('r') || '').toLowerCase();
     var meio = redes.indexOf(r) > -1 ? r : 'bio';
     document.querySelectorAll('a[data-slot]').forEach(function (a) {
       var u = new URL(a.getAttribute('href'), location.href);
-      u.searchParams.set('utm_source', 'bio');
-      u.searchParams.set('utm_medium', meio);
-      u.searchParams.set('utm_content', a.getAttribute('data-slot'));
+      if (dm) {
+        u.searchParams.set('utm_source', 'instagram');
+        u.searchParams.set('utm_medium', 'dm');
+        u.searchParams.set('utm_content', palavra || a.getAttribute('data-slot'));
+      } else {
+        u.searchParams.set('utm_source', 'bio');
+        u.searchParams.set('utm_medium', meio);
+        u.searchParams.set('utm_content', a.getAttribute('data-slot'));
+      }
       a.href = u.href;
     });
   } catch (e) {}
