@@ -326,3 +326,26 @@
   });
   window.addEventListener('resize', estado); estado();
 })();
+
+
+/* Abas das peças do método (#por-dentro) */
+(function () {
+  var abas = Array.prototype.slice.call(document.querySelectorAll('.pd-abas [data-pd]'));
+  if (!abas.length) return;
+  function abrir(b, foco) {
+    abas.forEach(function (x) {
+      var on = x === b;
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById('pd-p-' + x.getAttribute('data-pd')).hidden = !on;
+    });
+    if (foco) b.focus();
+  }
+  abas.forEach(function (b, i) {
+    b.addEventListener('click', function () { abrir(b); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (k) { e.preventDefault(); abrir(abas[(i + k + abas.length) % abas.length], true); }
+    });
+  });
+})();

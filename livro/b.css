@@ -25,3 +25,47 @@
 @media (min-width:900px){.hb-sub{grid-area:s;font-size:17px}.hb-in{grid-template-areas:"t i" "s i" "l i" "b i"}}
 @media (max-width:899px){.hb-in{gap:10px}.hb{padding-top:14px}}
 @media (min-width:900px){.hb-capa{width:100%}}
+
+/* Método Missão Dinheiro (19/12) */
+.hb-etiq{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#0A5F61}
+@media (min-width:900px){.hb-etiq{grid-area:e}.hb-in{grid-template-areas:"e i" "t i" "s i" "l i" "b i"}}
+.mt-passos{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+.mt-passo{display:flex;gap:16px;align-items:flex-start;background:#FFF8EC;border-radius:18px;padding:16px 18px}
+.mt-n{flex:none;width:40px;height:40px;border-radius:50%;background:#09274D;color:#FFC12E;font-family:Nunito,sans-serif;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.mt-passo strong{display:block;font-family:Nunito,sans-serif;font-weight:800;font-size:19px;line-height:1.3}
+.mt-passo div span{display:block;font-size:16px;line-height:1.5;color:#3D4F66;margin-top:2px}
+.hb-btn{font-size:18px;width:min(100%,470px)}
+
+/* Por dentro do guia: palco escuro, livro maior, legenda em cartão */
+#por-dentro .lf{gap:28px}
+#por-dentro .lf-livro{width:min(820px,100%)}
+#por-dentro .lf-frente,#por-dentro .lf-verso{box-shadow:0 22px 44px rgba(0,0,0,.45)}
+#por-dentro .lf-controles{width:min(820px,100%);gap:20px}
+#por-dentro .lf-legenda{background:#FFFFFF;border-radius:18px;padding:16px 22px;max-width:620px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:16px;text-align:left}
+#por-dentro .lf-legenda p{margin:0 0 10px}#por-dentro .lf-legenda p:last-child{margin:0}
+#por-dentro .lf-legenda strong{color:#0A5F61;font-family:Nunito,sans-serif;font-weight:800;margin-bottom:2px}
+#por-dentro .lf-seta{width:56px;height:56px;border:0;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s}
+#por-dentro .lf-seta:not([disabled]):hover{transform:scale(1.08)}
+#por-dentro .lf-seta:not([disabled]):active{transform:scale(.94)}
+@media (max-width:520px){#por-dentro .lf-controles{flex-wrap:wrap;justify-content:space-between}#por-dentro .lf-legenda{order:3;flex:1 1 100%;max-width:none;padding:14px 16px}#por-dentro .lf-seta{width:52px;height:52px}}
+
+/* Abas das peças do método */
+#por-dentro .pd-abas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#por-dentro .pd-abas button{font:800 16px/1 Nunito,sans-serif;color:#FFFFFF;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:0 20px;min-height:48px;cursor:pointer;transition:background .15s,transform .15s}
+#por-dentro .pd-abas button:hover{background:rgba(255,255,255,.2)}
+#por-dentro .pd-abas button:active{transform:scale(.96)}
+#por-dentro .pd-abas button[aria-selected="true"]{background:#FFC12E;color:#09274D;border-color:#FFC12E}
+#por-dentro .pd-painel{width:100%;display:flex;flex-direction:column;align-items:center;gap:20px}
+#por-dentro .pd-painel[hidden]{display:none}
+#por-dentro .pd-dica{margin:0;font-size:16px;color:#D6E2F2}
+#por-dentro .pd-par{width:min(960px,100%);display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:stretch}
+#por-dentro .pd-plano{width:100%;height:auto;background:#FFFFFF;border-radius:16px;padding:14px;box-sizing:border-box;box-shadow:0 22px 44px rgba(0,0,0,.45);align-self:center}
+#por-dentro .pd-foto{width:100%;height:100%;min-height:320px;object-fit:cover;border-radius:16px;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+#por-dentro .pd-leg{margin:0;background:#FFFFFF;color:#24384F;border-radius:18px;padding:16px 22px;max-width:620px;box-shadow:0 10px 26px rgba(0,0,0,.25);font-size:16px;line-height:1.5;text-align:left}
+#por-dentro .pd-leg strong{display:block;color:#0A5F61;font-family:Nunito,sans-serif;font-weight:800}
+@media (max-width:700px){#por-dentro .pd-par{grid-template-columns:1fr}#por-dentro .pd-foto{min-height:0;aspect-ratio:4/5}#por-dentro .pd-abas button{padding:0 16px;font-size:15px}}
+
+#por-dentro .pd-leg p{margin:6px 0 0}#por-dentro .pd-leg b{color:#09274D}
+#por-dentro .pd-nota{display:block;font-size:14px;color:#3D4F66}
+#por-dentro .pd-cta{background:#FFC12E;color:#09274D;text-decoration:none;font-weight:800;font-size:18px;padding:16px 30px;border-radius:999px;min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center;max-width:100%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .15s}
+#por-dentro .pd-cta:hover{transform:translateY(-2px)}#por-dentro .pd-cta:active{transform:scale(.97)}
