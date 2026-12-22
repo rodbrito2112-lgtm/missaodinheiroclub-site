@@ -29,6 +29,8 @@
     var sckUrl = (q.get('sck') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 30);
     var origem = fonte === 'google' ? 'google'
       : fonte === 'meta' ? (campanha === 'livrovenda' && codigo ? livroPre + '_' + codigo
+        : campanha === 'diagnostico' && codigo ? 'meta_diag_' + codigo
+        : campanha === 'experimente' && codigo ? 'meta_exp_' + codigo
         : campanha === 'pistasvenda' && codigo ? 'meta_pistas_' + codigo
         : conteudo === 'livro' ? livroPre : conteudo === 'vsl' ? 'meta_vsl' : conteudo === 'tempo' ? 'meta_tempo' : (sckUrl || 'meta_casa'))
       : fonte === 'email' ? 'email'
@@ -51,12 +53,15 @@
   var PIXEL_ID = '1507641938097273';
   // Microsoft Clarity (mapa de calor e gravações): ID do projeto, que o Rodrigo copia do painel do Clarity. Enquanto for 'CLARITY_ID', não carrega.
   // Só nas páginas para adultos abaixo, só depois do aceite da medição de visitas (o mesmo botão do Google Analytics), com tudo o que se digita mascarado.
-  var CLARITY_ID = 'CLARITY_ID';
-  var PAGINAS_CLARITY = ['/', '/livro/', '/livro-b/', '/mesada/', '/13/'];
+  var CLARITY_ID = 'zx22t3ie45'; // ID público do projeto (não é segredo); painel do Clarity em Equilibrado
+  // Só páginas de adultos. Nunca /jogo/, a Trilha ou páginas infantis.
+  var PAGINAS_CLARITY = ['/', '/livro/', '/livro-b/', '/mesada/', '/13/', '/diagnostico/', '/experimente/'];
   // O pixel só roda nestas páginas, todas para adultos. Nunca em /jogo/ nem em qualquer página ou tela para criança.
-  var PAGINAS_PIXEL = ['/', '/livro/', '/livro-b/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
+  var PAGINAS_PIXEL = ['/', '/livro/', '/livro-b/', '/diagnostico/', '/experimente/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
   var caminho = location.pathname.replace(/index\.html$/, '');
   var PIXEL_NA_PAGINA = /^[0-9]{8,20}$/.test(PIXEL_ID) && PAGINAS_PIXEL.indexOf(caminho) > -1;
+  // Páginas em que o Pixel SÓ carrega depois do aceite (opção A da Copy, 15/12; decisão da Estratégia 22/12 para a /experimente/, que mostra o jogo).
+  var PIXEL_SO_APOS_ACEITE = PIXEL_NA_PAGINA && ['/experimente/'].indexOf(caminho) > -1;
 
   var CHAVE = 'mdc_consentimento';
   var VALIDADE_DIAS = 365;
@@ -148,6 +153,7 @@
   function ligarClarity() {
     if (clarityCarregado || !/^[a-z0-9]{8,12}$/.test(CLARITY_ID) || PAGINAS_CLARITY.indexOf(caminho) < 0) return;
     clarityCarregado = true;
+    // Mascaramento: painel do Clarity em "Equilibrado"; no código, máscara explícita em todos os campos de formulário (decisão da Estratégia, 22/12).
     document.querySelectorAll('form, input, textarea, select').forEach(function (el) { el.setAttribute('data-clarity-mask', 'True'); });
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -278,7 +284,7 @@
     if (PIXEL_NA_PAGINA) {
       aviso.innerHTML =
         '<h2 id="mdc-cookies-titulo">Cookies e anúncios</h2>' +
-        '<p>Nesta página, o pixel da Meta (Facebook e Instagram) liga assim que a página abre: ele grava cookies da Meta no seu aparelho e envia dados técnicos da visita, como endereço IP e tipo de aparelho, para medirmos nossos anúncios. Se você recusar, apagamos esses cookies e paramos os envios. Se aceitar, eles continuam, ligamos também a medição do Google Analytics, e você pode ver nossos anúncios depois. No jogo e nas páginas para crianças, nada disso roda. Você pode mudar sua escolha quando quiser, em "Preferências de cookies", no rodapé. <a href="' + raiz + 'privacidade/">Saiba mais</a>.</p>' +
+        (PIXEL_SO_APOS_ACEITE ? '<p>Você escolhe o que fica ligado. Nada vem marcado. Medição e anúncios só rodam nas páginas para adultos, depois que você aceita, e nunca no jogo nem em páginas para crianças. Você pode mudar sua escolha quando quiser, em "Cookies", no rodapé. <a href="' + raiz + 'privacidade/">Saiba mais</a>.</p>' : '<p>Nesta página, o pixel da Meta (Facebook e Instagram) liga assim que a página abre: ele grava cookies da Meta no seu aparelho e envia dados técnicos da visita, como endereço IP e tipo de aparelho, para medirmos nossos anúncios. Se você recusar, apagamos esses cookies e paramos os envios. Se aceitar, eles continuam, ligamos também a medição do Google Analytics, e você pode ver nossos anúncios depois. No jogo e nas páginas para crianças, nada disso roda. Você pode mudar sua escolha quando quiser, em "Preferências de cookies", no rodapé. <a href="' + raiz + 'privacidade/">Saiba mais</a>.</p>') +
         '<label class="mdc-cookies-op"><input type="checkbox" id="mdc-op-ga"> <span>Medição de visitas (Google Analytics)</span></label>' +
         '<label class="mdc-cookies-op"><input type="checkbox" id="mdc-op-meta"> <span>Anúncios da Meta (Facebook e Instagram)</span></label>' +
         '<div class="mdc-cookies-botoes">' +
@@ -291,7 +297,7 @@
         aviso.classList.add('mdc-faixa');
         aviso.setAttribute('aria-label', 'Cookies e anúncios');
         aviso.removeAttribute('aria-labelledby');
-        aviso.innerHTML = '<div class="mdc-faixa-in" data-faixa><p>O pixel da Meta já está ligado nesta página para medir anúncios. Se recusar, apagamos os cookies dele e paramos os envios. <button type="button" class="mdc-link" data-escolha="escolher">Escolher</button></p>' +
+        aviso.innerHTML = '<div class="mdc-faixa-in" data-faixa><p>' + (PIXEL_SO_APOS_ACEITE ? 'Você escolhe o que fica ligado. Medição e anúncios só rodam depois que você aceita, e nunca no jogo nem em páginas para crianças. Nada vem marcado. ' : 'O pixel da Meta já está ligado nesta página para medir anúncios. Se recusar, apagamos os cookies dele e paramos os envios. ') + '<button type="button" class="mdc-link" data-escolha="escolher">Escolher</button></p>' +
           '<div class="mdc-cookies-botoes"><button type="button" data-escolha="nada">Recusar</button><button type="button" data-escolha="tudo">Aceitar</button></div></div>' +
           '<div data-cheio hidden>' + aviso.innerHTML + '</div>';
       }
@@ -347,7 +353,10 @@
   var escolha = lerEscolha();
   var escolhaMeta = lerEscolhaMeta();
   if (escolha === 'aceito') ligar();
-  if (PIXEL_NA_PAGINA) { if (escolhaMeta === 'recusado') desligarPixel(); else ligarPixel(); }
+  if (PIXEL_NA_PAGINA) {
+    if (escolhaMeta === 'recusado') desligarPixel();
+    else if (!PIXEL_SO_APOS_ACEITE || escolhaMeta === 'aceito') ligarPixel(); // nas páginas "só após aceite", nada é carregado antes do aceite
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('[data-cookies]').forEach(function (el) {
