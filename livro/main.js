@@ -290,18 +290,21 @@
 (function () {
   var b = document.querySelector('[data-barra]'); if (!b) return;
   var oferta = document.getElementById('oferta'), rodape = document.querySelector('footer');
+  var heroEl = document.querySelector('.hb-p0'), simEl = document.getElementById('simulador');
   b.hidden = false;
-  var rolou = false, naOferta = false, noRodape = false;
+  var rolou = false, naOferta = false, noRodape = false, noSim = false, noHero = !!heroEl;
   function atualiza() {
     var av = document.querySelector('.mdc-cookies:not([hidden])');
     var cheio = !!(av && av.classList.contains('mdc-cheio'));
     b.style.bottom = (av && !cheio) ? av.offsetHeight + 'px' : '0';
-    b.classList.toggle('on', rolou && !naOferta && !noRodape && !cheio);
+    b.classList.toggle('on', (heroEl ? !noHero : rolou) && !naOferta && !noRodape && !noSim && !cheio);
   }
   window.addEventListener('scroll', function () { rolou = window.pageYOffset > 60; atualiza(); }, { passive: true });
   window.addEventListener('resize', atualiza);
   if ('IntersectionObserver' in window) {
     if (oferta) new IntersectionObserver(function (e) { naOferta = e[0].isIntersecting; atualiza(); }).observe(oferta);
+    if (heroEl) new IntersectionObserver(function (e) { noHero = e[0].isIntersecting; atualiza(); }).observe(heroEl);
+    if (simEl) new IntersectionObserver(function (e) { noSim = e[0].isIntersecting; atualiza(); }).observe(simEl);
     if (rodape) new IntersectionObserver(function (e) { noRodape = e[0].isIntersecting; atualiza(); }).observe(rodape);
   }
   setInterval(atualiza, 400);
