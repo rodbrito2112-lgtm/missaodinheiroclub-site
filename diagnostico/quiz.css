@@ -1,0 +1,48 @@
+:root{--az:#09274D;--am:#FFC12E;--cr:#FFF8EC;--bd:#EADFC9;--tx:#24384F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cr);color:var(--az);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.qz-topo{display:flex;justify-content:center;padding:14px 16px 6px}
+.qz-topo img{height:48px;width:auto;display:block}
+#quiz{max-width:560px;margin:0 auto;padding:8px 18px 56px}
+.qz-tela{display:flex;flex-direction:column;gap:14px;animation:qzIn .25s ease-out both}
+@keyframes qzIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qz-titulo{margin:12px 0 0;font:900 clamp(1.7rem,7vw,2.4rem)/1.12 Nunito,sans-serif;text-wrap:balance}
+.qz-pergunta{margin:6px 0 0;font:800 clamp(1.4rem,5.6vw,1.9rem)/1.2 Nunito,sans-serif;text-wrap:balance}
+.qz-texto{margin:0;font-size:17px;line-height:1.55;color:var(--tx)}
+.qz-ajuda{margin:-6px 0 0;font-size:14px;color:#3D4F66}
+.qz-prog{margin:8px 0 0;font-size:14px;font-weight:600;color:#3D4F66}
+.qz-barra{height:8px;border-radius:99px;background:#EADFC9;overflow:hidden}
+.qz-fill{height:100%;background:var(--am);border-radius:99px;transition:width .3s}
+.qz-ops{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.qz-op{font:600 17px/1.3 Inter,system-ui,sans-serif;text-align:left;min-height:58px;padding:14px 18px;border-radius:16px;border:2px solid var(--bd);background:#fff;color:var(--az);cursor:pointer;transition:transform .12s,border-color .12s}
+.qz-op:hover{border-color:var(--az)}
+.qz-op:active{transform:scale(.99)}
+.qz-op.on{border-color:var(--az);background:#FFF1C9}
+.qz-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:15px 26px;border-radius:999px;border:0;background:var(--am);color:var(--az);font:800 18px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.qz-btn:disabled{opacity:.45;cursor:default}
+.qz-btn:focus-visible,.qz-op:focus-visible,.qz-voltar:focus-visible,.qz-link:focus-visible{outline:3px solid var(--az);outline-offset:3px}
+.qz-voltar{align-self:flex-start;background:none;border:0;color:#3D4F66;font:600 15px Inter,sans-serif;text-decoration:underline;min-height:44px;cursor:pointer}
+.qz-sub{margin:10px 0 0;font:800 1.15rem/1.25 Nunito,sans-serif}
+.qz-lista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--tx)}
+.qz-oferta{margin-top:12px;padding:20px 16px;border:2px solid var(--bd);border-radius:22px;background:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.qz-liga{margin:0;font:800 1.2rem/1.25 Nunito,sans-serif}
+.qz-capa{width:min(80%,360px);height:auto}
+.qz-linha{margin:0;font-weight:600;color:#3D4F66}
+.qz-peq{margin:0;font-size:13px;color:#3D4F66}
+.qz-selo{font-weight:600;font-size:14px}
+.qz-link{color:var(--az);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){.qz-tela{animation:none}.qz-fill,.qz-op{transition:none}}
+.qz-label{font-weight:600;font-size:15px}
+.qz-input{width:100%;min-height:52px;padding:12px 14px;border-radius:14px;border:2px solid var(--bd);font:17px Inter,sans-serif;color:var(--az);background:#fff}
+.qz-input:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+.qz-caixa{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--tx)}
+.qz-caixa input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:var(--az)}
+.qz-erro{margin:0;color:#B3261E;font-size:14px;font-weight:600}
+.qz-nota{margin:0;padding:12px 14px;border-radius:14px;background:#FFF1C9;font-size:15px;color:var(--az)}
+.qz-pular{position:absolute;left:16px;top:-80px;z-index:10;background:#09274D;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.qz-pular:focus{top:12px}
+.qz-op[aria-checked="true"]{border-color:var(--az);background:#FFF1C9}
+ol.qz-lista{padding-left:22px}
+.qz-btn-2{background:var(--az);color:#fff}
+.qz-ok-msg{margin:0;color:#0A5F61;font-size:15px;font-weight:600}
+.qz-preco{margin:0;font:900 1.4rem/1.2 Nunito,sans-serif;color:var(--az)}
