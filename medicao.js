@@ -61,7 +61,7 @@
   var caminho = location.pathname.replace(/index\.html$/, '');
   var PIXEL_NA_PAGINA = /^[0-9]{8,20}$/.test(PIXEL_ID) && PAGINAS_PIXEL.indexOf(caminho) > -1;
   // Páginas em que o Pixel SÓ carrega depois do aceite (opção A da Copy, 15/12; decisão da Estratégia 22/12 para a /experimente/, que mostra o jogo).
-  var PIXEL_SO_APOS_ACEITE = PIXEL_NA_PAGINA && ['/experimente/'].indexOf(caminho) > -1;
+  var PIXEL_SO_APOS_ACEITE = PIXEL_NA_PAGINA; // 28/12: em todas as páginas com Pixel, ele só carrega depois do aceite
 
   var CHAVE = 'mdc_consentimento';
   var VALIDADE_DIAS = 365;
@@ -213,7 +213,7 @@
   }
   function classificar(href) {
     if (!href) return null;
-    if (/trilha-missao-dinheiro/.test(href)) return 'jogar_gratis';
+    if (/trilha-missao-dinheiro|jogo\.missaodinheiroclub/.test(href)) return 'jogar_gratis';
     if (/sub_confirmation=1/.test(href)) return 'inscrever_canal';
     if (/youtu\.be\/|youtube\.com\/(watch|shorts)/.test(href)) return 'ver_youtube';
     if (/hotmart\.com|pay\.hotmart|go\.hotmart/.test(href)) return 'ir_hotmart';

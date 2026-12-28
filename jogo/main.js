@@ -3,7 +3,7 @@
   'use strict';
 
   // Endereço do jogo. Se o jogo mudar de endereço, trocar só aqui.
-  var JOGO_URL = 'https://rodbrito2112-lgtm.github.io/trilha-missao-dinheiro/';
+  var JOGO_URL = 'https://jogo.missaodinheiroclub.com.br/';
   document.querySelectorAll('[data-jogo]').forEach(function (a) {
     a.href = JOGO_URL;
     a.target = '_blank';

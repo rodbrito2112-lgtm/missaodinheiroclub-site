@@ -49,7 +49,7 @@ h1{margin:12px 0 0;font:900 clamp(1.7rem,7vw,2.5rem)/1.12 Nunito,sans-serif;text
 <section class="cartao" aria-labelledby="t-jogo">
 <h2 id="t-jogo">A Trilha é grátis durante o teste</h2>
 <p>Qualquer família pode jogar. A Trilha Dinheiro não faz parte da compra, não tem nada à venda dentro dela e não pede dinheiro.</p>
-<a class="btn btn-2" data-jogo href="https://rodbrito2112-lgtm.github.io/trilha-missao-dinheiro/" target="_blank" rel="noopener">Abrir a Trilha grátis</a>
+<a class="btn btn-2" data-jogo href="https://jogo.missaodinheiroclub.com.br/" target="_blank" rel="noopener">Abrir a Trilha grátis</a>
 </section>
 <section class="cartao" aria-labelledby="t-met">
 <h2 id="t-met">O jogo treina. Você ensina.</h2>
@@ -77,7 +77,7 @@ h1{margin:12px 0 0;font:900 clamp(1.7rem,7vw,2.5rem)/1.12 Nunito,sans-serif;text
   try{origem=sessionStorage.getItem('mdc_origem')||'experimente';}catch(e){}
   if(origem==='organico'||origem==='meta_casa') origem='experimente';
   document.querySelectorAll('[data-checkout]').forEach(function(a){try{var u=new URL(cfg.checkoutUrl);u.searchParams.set('sck',origem.slice(0,30));a.href=u.toString();}catch(e){a.href=cfg.checkoutUrl||'#';}a.target='_blank';a.rel='noopener';});
-  document.querySelectorAll('[data-jogo]').forEach(function(a){a.href='https://rodbrito2112-lgtm.github.io/trilha-missao-dinheiro/';});
+  document.querySelectorAll('[data-jogo]').forEach(function(a){a.href='https://jogo.missaodinheiroclub.com.br/';});
   var f=document.querySelector('.demo');
   window.addEventListener('message',function(e){
     if(e.origin!==location.origin||!e.data||e.data.fonte!=='mdc-demo') return;
