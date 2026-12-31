@@ -45,7 +45,7 @@
     try { alvo = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
     if (alvo) {
       ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, function () { mexeu = true; }, { passive: true, once: true }); });
-      var vai = function () { if (!mexeu) alvo.scrollIntoView(); };
+      var raiz = document.documentElement, vai = function () { if (mexeu) return; raiz.style.scrollBehavior = 'auto'; alvo.scrollIntoView(); raiz.style.scrollBehavior = ''; };
       var imgs = document.querySelectorAll('img');
       for (var n = 0; n < imgs.length; n++) { imgs[n].loading = 'eager'; if (!imgs[n].complete) imgs[n].addEventListener('load', vai, { once: true }); }
       window.addEventListener('load', function () { vai(); setTimeout(vai, 400); setTimeout(vai, 1500); });
