@@ -40,6 +40,9 @@ h2{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:1.125rem;tex
 .mat.pedido .ir{display:block}
 .pedido-rotulo{display:none;width:100%;text-align:left;font-weight:700;font-size:.9375rem;margin:0}
 .livro-cartao{width:100%}
+.mat[hidden]{display:none}
+.kit-chamada{margin:0 0 10px;font-family:Nunito,sans-serif;font-weight:800;font-size:1.25rem;line-height:1.25;text-align:center}
+.kit-nota{margin:10px 0 0;font-size:.875rem;line-height:1.45;text-align:center}
 @media (prefers-reduced-motion:reduce){.botao{transition:none}.botao:hover{transform:none}}
 </style>
 </head>
@@ -50,15 +53,15 @@ h2{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:1.125rem;tex
 <p class="pedido-rotulo" id="pedido-rotulo">Aqui está o que você pediu:</p>
 <ul class="mats" id="mats-pedido" aria-label="Material pedido"></ul>
 <ul class="botoes">
-<li><a class="botao destaque" data-slot="livro" href="../livro/">O livro para os pais</a></li>
+<li><p class="kit-chamada">Transforme o "compra pra mim" em escolhas</p><a class="botao destaque" data-slot="kit" href="../kit/">Kit do Ano Inteiro: 52 missões prontas</a><p class="kit-nota">Uma missão por semana, em 10 minutos de conversa. A partir de R$&nbsp;27,97, com 7 dias de garantia.</p></li>
 </ul>
 <h2>Materiais grátis</h2>
 <ul class="mats" id="mats">
 <li class="mat" data-palavra="mesada"><a data-slot="mesada" href="../mesada/"><strong>Calculadora de mesada</strong><span>Divida a mesada nos 4 potes (Agora, Reserva, Sonho e Compartilhar) e veja quanto cada um junta em um ano. Com dicas para combinar a mesada em casa.</span><span class="ir">Abrir a calculadora</span></a></li>
-<li class="mat" data-palavra="janeiro 13"><a data-slot="13" href="../13/"><strong>Checklist do 13º</strong><span>5 passos para aproveitar dezembro sem comprometer janeiro. PDF de 2 páginas, para imprimir.</span><span class="ir">Abrir o checklist</span></a></li>
-<li class="mat" data-palavra="tempo simulador"><a data-slot="simulador" href="../simulador/"><strong>Simulador: quanto vale o tempo</strong><span>Mexa no valor por mês, na idade e no prazo e veja quanto o tempo pesa. Simulação, não promessa.</span><span class="ir">Abrir o simulador</span></a></li>
-<li class="mat" data-palavra="natal"><a data-slot="natal" href="../natal/"><strong>A regra dos 4 presentes</strong><span>Checklist de 1 página para montar a lista de Natal com seu filho.</span><span class="ir">Abrir o checklist</span></a></li>
-<li class="mat" data-palavra="natal bonus"><a data-slot="bonus-natal" href="../bonus-natal/"><strong>Missão Natal Inteligente</strong><span>7 missões para transformar o Natal e as férias em aprendizado para a família.</span><span class="ir">Abrir as missões</span></a></li>
+<li class="mat" hidden data-palavra="janeiro 13"><a data-slot="13" href="../13/"><strong>Checklist do 13º</strong><span>5 passos para aproveitar dezembro sem comprometer janeiro. PDF de 2 páginas, para imprimir.</span><span class="ir">Abrir o checklist</span></a></li>
+<li class="mat" data-palavra="tempo simulador"><a data-slot="simulador" href="../simulador/"><strong>Simulador: quanto vale o tempo</strong><span>Mexa no valor por mês, na idade e no prazo e veja quanto o tempo pesa nos juros compostos.</span><span class="ir">Abrir o simulador</span></a></li>
+<li class="mat" hidden data-palavra="natal"><a data-slot="natal" href="../natal/"><strong>A regra dos 4 presentes</strong><span>Checklist de 1 página para montar a lista de Natal com seu filho.</span><span class="ir">Abrir o checklist</span></a></li>
+<li class="mat" hidden data-palavra="natal bonus"><a data-slot="bonus-natal" href="../bonus-natal/"><strong>Missão Natal Inteligente</strong><span>7 missões para transformar o Natal e as férias em aprendizado para a família.</span><span class="ir">Abrir as missões</span></a></li>
 <li class="mat" data-palavra="sonho"><a data-slot="sonho" href="../sonho/"><strong>Planejador do Sonho</strong><span>Veja em quantas semanas seu filho chega ao que ele quer e imprima um quadro para pintar a cada semana.</span><span class="ir">Abrir o planejador</span></a></li>
 <li class="mat" data-palavra="mercado"><a data-slot="mercado" href="../mercado/"><strong>O detetive do preço</strong><span>Missão de 1 página para fazer no mercado com crianças de 6 a 12 anos: comparar dois produtos e achar o mais barato.</span><span class="ir">Abrir a missão</span></a></li>
 <li class="mat" data-palavra="idade"><a data-slot="idade" href="../idade/"><strong>O que dizer sobre dinheiro em cada idade</strong><span>Folha dos 5 aos 17 anos: uma frase para usar hoje, uma atividade de 5 minutos e um sinal de que seu filho está aprendendo.</span><span class="ir">Abrir a folha</span></a></li>
@@ -83,7 +86,7 @@ h2{margin:0;font-family:Nunito,sans-serif;font-weight:800;font-size:1.125rem;tex
       var lista = document.getElementById('mats'), topo = document.getElementById('mats-pedido');
       var achado = Array.prototype.filter.call(lista.children, function (li) { return (' ' + li.getAttribute('data-palavra') + ' ').indexOf(' ' + palavra + ' ') > -1; })[0];
       if (achado) {
-        achado.classList.add('pedido'); topo.appendChild(achado);
+        achado.hidden = false; achado.classList.add('pedido'); topo.appendChild(achado);
         document.getElementById('pedido-rotulo').style.display = 'block';
       }
     }
