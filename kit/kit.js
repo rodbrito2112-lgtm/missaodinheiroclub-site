@@ -1,4 +1,3 @@
-/* /kit/: sck nos links de compra, botão fixo e carrossel. Sem dado pessoal, sem cookie. */
 (function () {
   'use strict';
   var P = (window.MDC_KIT && window.MDC_KIT.paginas) || null;
@@ -12,7 +11,6 @@
     var url = links[a.getAttribute('data-comprar')];
     if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else { a.href = '#planos'; }
   });
-  // Botão fixo: aparece depois que a dobra (hero) sai da tela e some quando os planos estão na tela.
   var fixo = document.getElementById('fixo'), topo = document.querySelector('.hero'), planos = document.getElementById('planos');
   if (fixo && topo && 'IntersectionObserver' in window) {
     var vistoTopo = true, vistoPlanos = false;
@@ -20,11 +18,9 @@
     new IntersectionObserver(function (es) { vistoTopo = es[0].isIntersecting; atualiza(); }).observe(topo);
     if (planos) new IntersectionObserver(function (es) { vistoPlanos = es[0].isIntersecting; atualiza(); }).observe(planos);
   }
-  // faixa que desliza: pausa ao tocar (celular)
   var desl = document.querySelector('.desliza');
   if (desl) { var vol; desl.addEventListener('touchstart', function () { clearTimeout(vol); desl.classList.add('parado'); }, { passive: true });
     desl.addEventListener('touchend', function () { vol = setTimeout(function () { desl.classList.remove('parado'); }, 2500); }, { passive: true }); }
-  // setas nos carrosseis da galeria: no fim, volta ao começo; no começo, vai ao fim (só ao clicar, nada se move sozinho)
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var comp = calmo ? 'auto' : 'smooth';
   var chev = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; };
@@ -42,7 +38,6 @@
     }
     seta('ant', 'Anterior', -1); seta('prox', 'Próximo', 1);
   });
-  // contagem animada do número de páginas (os números reais da config), uma vez, ao aparecer
   if (!calmo && 'IntersectionObserver' in window) {
     document.querySelectorAll('[data-pag]').forEach(function (e) {
       var alvo = parseInt(e.textContent, 10); if (!alvo) return;
@@ -54,6 +49,5 @@
       }); io.observe(e);
     });
   }
-  // galeria: sem menu de contexto nas imagens (só dificulta salvar)
   document.querySelectorAll('.grupo img').forEach(function (i) { i.addEventListener('contextmenu', function (e) { e.preventDefault(); }); });
 })();
