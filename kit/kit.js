@@ -18,9 +18,8 @@
     new IntersectionObserver(function (es) { vistoTopo = es[0].isIntersecting; atualiza(); }).observe(topo);
     if (planos) new IntersectionObserver(function (es) { vistoPlanos = es[0].isIntersecting; atualiza(); }).observe(planos);
   }
-  var desl = document.querySelector('.desliza');
-  if (desl) { var vol; desl.addEventListener('touchstart', function () { clearTimeout(vol); desl.classList.add('parado'); }, { passive: true });
-    desl.addEventListener('touchend', function () { vol = setTimeout(function () { desl.classList.remove('parado'); }, 2500); }, { passive: true }); }
+  document.querySelectorAll('.desliza').forEach(function (desl) { var vol; desl.addEventListener('touchstart', function () { clearTimeout(vol); desl.classList.add('parado'); }, { passive: true });
+    desl.addEventListener('touchend', function () { vol = setTimeout(function () { desl.classList.remove('parado'); }, 2500); }, { passive: true }); });
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var comp = calmo ? 'auto' : 'smooth';
   var chev = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>'; };
@@ -37,17 +36,8 @@
       w.appendChild(b);
     }
     seta('ant', 'Anterior', -1); seta('prox', 'Próximo', 1);
+    var cabe = function () { w.classList.toggle('cabe', ul.scrollWidth <= ul.clientWidth + 4); };
+    cabe(); window.addEventListener('load', cabe); window.addEventListener('resize', cabe);
   });
-  if (!calmo && 'IntersectionObserver' in window) {
-    document.querySelectorAll('[data-pag]').forEach(function (e) {
-      var alvo = parseInt(e.textContent, 10); if (!alvo) return;
-      var io = new IntersectionObserver(function (es) {
-        if (!es[0].isIntersecting) return; io.disconnect();
-        var t0 = null; (function passo(t) { if (t0 === null) t0 = t; var p = Math.min((t - t0) / 900, 1);
-          e.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(passo); else { e.textContent = alvo; e.classList.add('pulou'); } })(performance.now());
-      }); io.observe(e);
-    });
-  }
   document.querySelectorAll('.grupo img').forEach(function (i) { i.addEventListener('contextmenu', function (e) { e.preventDefault(); }); });
 })();
