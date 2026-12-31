@@ -55,9 +55,9 @@
   // Só nas páginas para adultos abaixo, só depois do aceite da medição de visitas (o mesmo botão do Google Analytics), com tudo o que se digita mascarado.
   var CLARITY_ID = 'zx22t3ie45'; // ID público do projeto (não é segredo); painel do Clarity em Equilibrado
   // Só páginas de adultos. Nunca /jogo/, a Trilha ou páginas infantis.
-  var PAGINAS_CLARITY = ['/', '/livro/', '/livro-b/', '/mesada/', '/13/', '/diagnostico/', '/experimente/'];
+  var PAGINAS_CLARITY = ['/', '/livro/', '/livro-b/', '/kit/', '/mesada/', '/13/', '/diagnostico/', '/experimente/'];
   // O pixel só roda nestas páginas, todas para adultos. Nunca em /jogo/ nem em qualquer página ou tela para criança.
-  var PAGINAS_PIXEL = ['/', '/livro/', '/livro-b/', '/diagnostico/', '/experimente/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
+  var PAGINAS_PIXEL = ['/', '/livro/', '/livro-b/', '/kit/', '/diagnostico/', '/experimente/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
   var caminho = location.pathname.replace(/index\.html$/, '');
   var PIXEL_NA_PAGINA = /^[0-9]{8,20}$/.test(PIXEL_ID) && PAGINAS_PIXEL.indexOf(caminho) > -1;
   // Páginas em que o Pixel SÓ carrega depois do aceite (opção A da Copy, 15/12; decisão da Estratégia 22/12 para a /experimente/, que mostra o jogo).
@@ -129,6 +129,7 @@
     window.fbq('init', PIXEL_ID);
     window.fbq('track', 'PageView');
     if (caminho === '/livro/' || caminho === '/livro-b/') window.fbq('track', 'ViewContent', { content_name: 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
+    if (caminho === '/kit/') window.fbq('track', 'ViewContent', { content_name: 'kit', content_type: 'product', value: 27.97, currency: 'BRL' });
     if (caminho === '/pistas/') window.fbq('track', 'ViewContent', { content_name: 'pistas', content_type: 'product', value: 27.97, currency: 'BRL' });
   }
   function desligarPixel() {
@@ -224,7 +225,7 @@
     if (a) {
       var nome = classificar(a.href);
       if (nome) evento(nome, a);
-      if (nome === 'ir_hotmart' && window.mdcPixel) window.mdcPixel('InitiateCheckout', { content_name: caminho === '/pistas/' ? 'pistas' : 'livro', content_type: 'product', value: 27.97, currency: 'BRL' });
+      if (nome === 'ir_hotmart' && window.mdcPixel) window.mdcPixel('InitiateCheckout', { content_name: caminho === '/pistas/' ? 'pistas' : caminho === '/kit/' ? 'kit' : 'livro', content_type: 'product', value: (caminho === '/kit/' && /R109310519I/.test(a.href)) ? 37.97 : 27.97, currency: 'BRL' });
       return;
     }
     var play = e.target.closest('#video-play');
