@@ -33,7 +33,7 @@ window.QUIZ = {
     autonomia: { cod: 'C4', nome: 'Autonomia',
       texto: 'Seu filho está chegando na idade de decidir mais sozinho. O ponto de partida é ensaiar essas decisões agora, com você por perto, quando errar custa pouco.',
       missao: { titulo: 'O preço do agora', passos: ['Escolham uma compra imaginária que ele queira, com preço à vista e uma opção parcelada. Ele calcula o total de cada uma.', 'Mude o cenário: surge um gasto inesperado. A decisão ainda faz sentido? O que ficaria de fora se as parcelas continuassem?', 'Comparem três caminhos: comprar já, esperar para juntar ou mudar de objetivo. O aprendizado não é escolher sempre à vista, e sim explicar o custo de cada opção.'] },
-      idade: { '5 a 7 anos': 'Troque o parcelado por "agora ou daqui a 2 semanas", com fichas.', '8 a 10 anos': 'Use parcelas sem juros e só somem o total, como o livro indica para menores de 12.', '11 a 13 anos': 'Parcelas sem juros, e inclua o imprevisto.', '14 a 17 anos': 'Uma oferta de parcelamento real que ele encontrar, sem contratar nada, e o orçamento de um primeiro salário de mentira.' } }
+      idade: { '5 a 7 anos': 'Troque o parcelado por "agora ou daqui a 2 semanas", com fichas.', '8 a 10 anos': 'Use parcelas sem juros e só somem o total, como o método indica para menores de 12.', '11 a 13 anos': 'Parcelas sem juros, e inclua o imprevisto.', '14 a 17 anos': 'Uma oferta de parcelamento real que ele encontrar, sem contratar nada, e o orçamento de um primeiro salário de mentira.' } }
   },
   linhaSituacao: {
     'Pede coisas no mercado': 'Pedido no mercado é a melhor sala de aula que existe: a escolha está ali, na frente dele.',
@@ -45,13 +45,13 @@ window.QUIZ = {
   notaFichas: 'Sem mesada? Use fichas, tampinhas ou papel. Funciona igual.',
   dicaAdulto: 'Dica para você: você não precisa estar com o dinheiro em ordem para ensinar. Uma missão para você esta semana: olhe uma oferta de parcelamento de verdade, sem contratar, e anote o custo total, o prazo e o que ela tiraria do seu mês. Esperar também é uma boa decisão.',
   oferta: {
-    ligacao: 'Essa é a primeira. O método tem 16 missões prontas, uma por semana, para a idade do seu filho.',
-    titulo: 'Método Missão Dinheiro: 16 missões prontas. Você não precisa estudar nada.',
-    entrega: 'Guia digital (PDF e EPUB) + 16 cartões de missão para imprimir + Mapa por idade + planilha.',
-    preco: 'R$ 27,97 · pagamento único',
-    botao: 'Quero as 16 missões',
-    abaixo: 'Pix ou cartão · acesso imediato · 7 dias de garantia pela Hotmart',
-    link: 'Ver tudo o que vem',
+    ligacao: 'Essa foi só uma. O Kit traz 52 missões prontas, uma por semana.',
+    titulo: 'Kit Missão Dinheiro: 52 missões prontas, uma por semana. Você não precisa estudar nada.',
+    entrega: '52 cartões de missão, calendário com selos, painel dos 4 potes, Mapa por idade e Cartilha dos pais. No Completo, também o livro e 42 respostas prontas.',
+    preco: 'A partir de R$ 27,97 · pagamento único',
+    botao: 'Quero o Kit',
+    abaixo: 'Pix ou cartão · acesso na hora · 7 dias de garantia pela Hotmart',
+    link: 'Ver os dois planos',
     rodape: 'Este resultado é uma orientação por idade, baseada no Método Missão Dinheiro. Não é teste psicológico nem avaliação do seu filho.'
   }
 };

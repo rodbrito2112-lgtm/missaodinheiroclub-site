@@ -10,7 +10,7 @@
  */
 /*
  * Origem da visita para o relatório de vendas da Hotmart (parâmetro sck do checkout).
- * Lê só a UTM do endereço de chegada e guarda um rótulo de canal (google, meta_casa, meta_livro, meta_vsl, meta_tempo, email, ig-dm-<palavra>, video-<campanha> ou organico)
+ * Lê só a UTM do endereço de chegada e guarda um rótulo de canal (google, meta_casa, o código do anúncio do Kit, guia_pdf_<página>, meta_livro, meta_vsl, meta_tempo, email, ig-dm-<palavra>, video-<campanha> ou organico)
  * no sessionStorage, que some quando a aba é fechada. Não usa cookie e não guarda nenhum dado pessoal.
  * Funciona sem o aceite de cookies, porque não identifica ninguém e não vai para o Google.
  */
@@ -28,11 +28,13 @@
     var livroPre = /^\/livro-b\//.test(location.pathname) ? 'meta_livrob' : 'meta_livro';
     var sckUrl = (q.get('sck') || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 30);
     var origem = fonte === 'google' ? 'google'
-      : fonte === 'meta' ? (campanha === 'livrovenda' && codigo ? livroPre + '_' + codigo
+      : fonte === 'meta' ? (campanha.indexOf('kit') === 0 ? (sckUrl || conteudo.replace(/[^a-z0-9_]/g, '').slice(0, 30) || 'meta_kit')
+        : campanha === 'livrovenda' && codigo ? livroPre + '_' + codigo
         : campanha === 'diagnostico' && codigo ? 'meta_diag_' + codigo
         : campanha === 'experimente' && codigo ? 'meta_exp_' + codigo
         : campanha === 'pistasvenda' && codigo ? 'meta_pistas_' + codigo
         : conteudo === 'livro' ? livroPre : conteudo === 'vsl' ? 'meta_vsl' : conteudo === 'tempo' ? 'meta_tempo' : (sckUrl || 'meta_casa'))
+      : fonte === 'guia_pdf' ? (codigo ? 'guia_pdf_' + codigo : 'guia_pdf')
       : fonte === 'email' ? 'email'
       : fonte === 'instagram' && meio === 'dm' ? 'ig-dm-' + (conteudo.replace(/[^a-z0-9]/g, '') || 'geral')
       : fonte === 'bio' ? 'bio-' + (meio.replace(/[^a-z0-9]/g, '') || 'geral')
@@ -57,7 +59,7 @@
   // Só páginas de adultos. Nunca /jogo/, a Trilha ou páginas infantis.
   var PAGINAS_CLARITY = ['/', '/livro/', '/livro-b/', '/kit/', '/mesada/', '/13/', '/diagnostico/', '/experimente/'];
   // O pixel só roda nestas páginas, todas para adultos. Nunca em /jogo/ nem em qualquer página ou tela para criança.
-  var PAGINAS_PIXEL = ['/', '/livro/', '/livro-b/', '/kit/', '/diagnostico/', '/experimente/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
+  var PAGINAS_PIXEL = ['/', '/livro/', '/livro-b/', '/kit/', '/guia/', '/diagnostico/', '/experimente/', '/links/', '/idade/', '/mercado/', '/simulador/', '/mesada/', '/sonho/', '/natal/', '/bonus-natal/', '/13/', '/pistas/'];
   var caminho = location.pathname.replace(/index\.html$/, '');
   var PIXEL_NA_PAGINA = /^[0-9]{8,20}$/.test(PIXEL_ID) && PAGINAS_PIXEL.indexOf(caminho) > -1;
   // Páginas em que o Pixel SÓ carrega depois do aceite (opção A da Copy, 15/12; decisão da Estratégia 22/12 para a /experimente/, que mostra o jogo).

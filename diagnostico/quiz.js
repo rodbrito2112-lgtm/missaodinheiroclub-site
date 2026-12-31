@@ -14,7 +14,8 @@
     try { origem = sessionStorage.getItem('mdc_origem') || 'diagnostico'; } catch (e) {}
     origem = origem.replace(/^meta_livro/, 'meta_diag');
     if (origem === 'organico' || origem === 'meta_casa') origem = 'diagnostico';
-    try { var u = new URL(cfg.checkoutUrl); u.searchParams.set('sck', origem.slice(0, 30)); return u.toString(); } catch (e) { return cfg.checkoutUrl || '#'; }
+    try { sessionStorage.setItem('mdc_origem', origem.slice(0, 30)); } catch (e) {}
+    return '../kit/';
   }
 
   // A pergunta 7 decide o caminho (regra da Copy). A 2 acrescenta uma linha; a 1 escolhe a adaptação da idade.
@@ -87,12 +88,12 @@
     var of = el('div', 'qz-oferta');
     of.appendChild(el('p', 'qz-liga', o.ligacao));
     of.appendChild(el('p', 'qz-texto', o.titulo));
-    var img = el('img', 'qz-capa'); img.src = '../livro/assets/pacote-completo-800.webp'; img.width = 800; img.height = 553; img.alt = 'O guia do método, os 16 cartões de missão, o mapa por idade e a planilha'; of.appendChild(img);
+    var img = el('img', 'qz-capa'); img.src = '../assets/kit-mockup.webp'; img.width = 1000; img.height = 639; img.alt = 'Os cartões de missão, o calendário, o painel dos 4 potes e o mapa por idade do Kit'; of.appendChild(img);
     of.appendChild(el('p', 'qz-linha', o.entrega));
     of.appendChild(el('p', 'qz-preco', o.preco));
-    var a = el('a', 'qz-btn', o.botao); a.href = linkCompra(); a.target = '_blank'; a.rel = 'noopener'; of.appendChild(a);
+    var a = el('a', 'qz-btn', o.botao); a.href = linkCompra(); of.appendChild(a);
     of.appendChild(el('p', 'qz-peq', o.abaixo));
-    var l = el('a', 'qz-link', o.link); l.href = '../livro/'; of.appendChild(l);
+    var l = el('a', 'qz-link', o.link); l.href = '../kit/#planos'; of.appendChild(l);
     c.appendChild(of);
     var v = el('button', 'qz-voltar', 'Voltar às perguntas'); v.type = 'button'; v.addEventListener('click', function () { passo = total - 1; pergunta(); }); c.appendChild(v);
     c.appendChild(el('p', 'qz-peq', o.rodape));

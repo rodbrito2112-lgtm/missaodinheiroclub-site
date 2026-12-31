@@ -126,17 +126,5 @@
   el('sim-inf-on').addEventListener('change', function (e) { state.infOn = e.target.checked; usou(); render(); });
   render();
 
-  /* Botão de compra: checkout da Hotmart com a origem no sck (ig-dm-tempo quando vem do direct do Instagram). */
-  if (cfg.checkoutUrl) {
-    var origem = 'simulador';
-    try { origem = sessionStorage.getItem('mdc_origem') || 'simulador'; } catch (e) {}
-    var link = cfg.checkoutUrl;
-    try { var u = new URL(cfg.checkoutUrl); u.searchParams.set('sck', origem); link = u.toString(); } catch (e) {}
-    document.querySelectorAll('[data-checkout]').forEach(function (a) {
-      a.href = link;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.addEventListener('click', function () { if (window.gtag) window.gtag('event', 'begin_checkout', { origem: origem }); });
-    });
-  }
+  try { var og = sessionStorage.getItem('mdc_origem'); if (!og || og === 'organico') sessionStorage.setItem('mdc_origem', 'simulador'); } catch (e) {}
 })();
