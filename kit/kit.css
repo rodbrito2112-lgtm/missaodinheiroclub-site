@@ -95,12 +95,12 @@ ol.pecas li{display:flex;align-items:center;gap:12px}ol.pecas li::before{flex:no
 @media(min-width:760px){.grupo .carrossel>li{flex-basis:200px}}
 
 .sub-gal{font:900 20px Nunito,sans-serif;color:var(--navy);margin:22px 0 0}.mock-plano{width:100%;height:auto;border-radius:12px}
-.grupo .carrossel img{aspect-ratio:auto}
+.grupo .carrossel img{aspect-ratio:var(--ar,auto)}
 
 .uso{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;margin:0 0 8px}.uso.ph{min-height:0}.uso-faixa{max-width:420px;margin:16px auto}.uso-video,.uso-video-slot{display:block;width:100%;max-width:360px;aspect-ratio:4/5;margin:16px auto;border-radius:14px;object-fit:cover}.uso-video-slot.ph{min-height:0}
 .passos li .uso{max-width:420px}
 
-.uso.livre{aspect-ratio:auto;height:auto}.uso-par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.uso-par .uso{margin:0;height:auto;aspect-ratio:auto}
+.uso.livre{aspect-ratio:var(--ar,auto);height:auto}.uso-par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.uso-par .uso{margin:0;height:auto;aspect-ratio:var(--ar,auto)}
 
 @media (max-width:759px){
  .passos li{display:grid;grid-template-columns:38% 1fr;gap:12px;align-items:center;padding:10px 12px 10px 48px}
@@ -117,12 +117,12 @@ ol.pecas li{display:flex;align-items:center;gap:12px}ol.pecas li::before{flex:no
 
 ol.pecas li .mini-icone{width:56px;height:auto;flex:none;order:-1;border:0}
 
-.dor-linha{display:grid;grid-template-columns:1fr 34%;gap:12px;align-items:center}.dor-foto{margin:0;aspect-ratio:auto}.uso-par.trio{grid-template-columns:repeat(3,1fr)}
+.dor-linha{display:grid;grid-template-columns:1fr 34%;gap:12px;align-items:center}.dor-foto{margin:0;aspect-ratio:var(--ar,auto)}.uso-par.trio{grid-template-columns:repeat(3,1fr)}
 @media (min-width:760px){.dor-linha{grid-template-columns:1fr 260px}}
 .uso-video{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;background:#e9eef3}
 .uso-lado .uso-video{margin:0}
 
-.uso-larga{max-width:980px;margin:0 auto;padding:0 16px}.uso-larga .uso{aspect-ratio:auto;height:auto;margin:14px 0 0}
+.uso-larga{max-width:980px;margin:0 auto;padding:0 16px}.uso-larga .uso{aspect-ratio:var(--ar,auto);height:auto;margin:14px 0 0}
 
 :root{--s1:0 1px 2px rgba(9,39,77,.07),0 6px 18px rgba(9,39,77,.09);--s2:0 2px 4px rgba(9,39,77,.08),0 14px 34px rgba(9,39,77,.16);--banda:#FBEED6}
 #recebe,.razoes,#pecas,#garantia{background:var(--banda)}
