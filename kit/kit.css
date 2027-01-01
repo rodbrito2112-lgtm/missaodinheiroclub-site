@@ -370,8 +370,8 @@ h1{font-size:clamp(25px,6.4vw,38px);font-weight:1000;letter-spacing:-.01em;line-
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
-.hero .foto img{animation:fotoviva 9s ease-in-out infinite alternate;will-change:transform}
-@keyframes fotoviva{from{transform:translateY(0) scale(1)}to{transform:translateY(-6px) scale(1.035)}}
+.hero .foto img{animation:fotoviva 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes fotoviva{from{transform:translateY(0) scale(1)}to{transform:translateY(-10px) scale(1.07)}}
 .viva{display:block;overflow:hidden;border-radius:14px;box-shadow:var(--s1);margin:0 0 8px;max-width:420px}
 .viva .uso,.passos li .viva .uso{margin:0;max-width:none;box-shadow:none;border-radius:0;animation:zoomviva 12s ease-in-out infinite alternate}
 .passos li:nth-child(even) .viva .uso{animation-delay:-6s}
