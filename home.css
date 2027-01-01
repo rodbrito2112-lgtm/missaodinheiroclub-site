@@ -222,3 +222,7 @@ h3{text-wrap:balance}
 .exp-visual-kit img{width:auto;max-width:100%;max-height:380px}
 .exp-visual.exp-visual-kit{padding:0;background:none;aspect-ratio:auto}
 .exp-visual-kit img{width:100%;max-width:none;max-height:none;aspect-ratio:4/3;object-fit:cover;object-position:50% 35%;border-radius:16px;box-shadow:none}
+
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

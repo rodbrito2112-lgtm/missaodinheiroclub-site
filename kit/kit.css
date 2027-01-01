@@ -366,3 +366,15 @@ h1{font-size:clamp(25px,6.4vw,38px);font-weight:1000;letter-spacing:-.01em;line-
 .grupo.destaque .carrossel{margin:0 -16px;padding-left:16px;padding-right:16px}
 @media(min-width:760px){.grupo.destaque{margin:26px 0;padding:24px 24px 16px}.grupo.destaque h3{font-size:26px}.grupo.destaque .carrossel>li{flex-basis:250px}.grupo.destaque .carrossel{margin:0 -24px;padding-left:24px;padding-right:24px}}
 .plano .nao-inclui{font-size:13.5px;color:var(--suave);margin:4px 0 12px}.selo-livro{white-space:normal;margin:6px 0 0 0}@media(min-width:420px){.selo-livro{margin-left:8px}}
+
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.hero .foto img{animation:fotoviva 9s ease-in-out infinite alternate;will-change:transform}
+@keyframes fotoviva{from{transform:translateY(0) scale(1)}to{transform:translateY(-6px) scale(1.035)}}
+.viva{display:block;overflow:hidden;border-radius:14px;box-shadow:var(--s1);margin:0 0 8px;max-width:420px}
+.viva .uso,.passos li .viva .uso{margin:0;max-width:none;box-shadow:none;border-radius:0;animation:zoomviva 12s ease-in-out infinite alternate}
+.passos li:nth-child(even) .viva .uso{animation-delay:-6s}
+@keyframes zoomviva{from{transform:scale(1)}to{transform:scale(1.09)}}
+@media(min-width:420px){.passos li .viva{margin:0;max-width:none}}
+@media (prefers-reduced-motion:reduce){.hero .foto img,.viva .uso{animation:none}}
